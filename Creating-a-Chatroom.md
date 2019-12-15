@@ -1,7 +1,10 @@
+# Creating a Chatroom
+
 **Example files to look at: [tutorial_5_coffee.rpy](https://github.com/shawna-p/mysterious-messenger/blob/master/game/tutorial_day_scripts/tutorial_5_coffee.rpy "tutorial_5_coffee"), [tutorial_6_meeting.rpy](https://github.com/shawna-p/mysterious-messenger/blob/master/game/tutorial_day_scripts/tutorial_6_meeting.rpy)**
 
 A brief overview of the steps required (more detail below): |
 ------------------------------------------------------------|
+
 > 1. Create a new `.rpy` file (Optional, but recommended)
 > 1. Create a label for the chatroom
 >     1. You may also want to fill this in to the `Script Generator.xlsx spreadsheet` so you can set up your route later (see [[Setting Up a Route]])
@@ -18,7 +21,7 @@ In your newly created `.rpy` file, start off by making a label:
 label day1_1:
 ```
 
-Don't forget the colon after the label name. Your label name also can't have any spaces in it, nor can it begin with a number. 
+Don't forget the colon after the label name. Your label name also can't have any spaces in it, nor can it begin with a number.
 
 Next, it's time to begin the chatroom. Note that everything under the label __must be indented at least one level to the right__. Look at the example files mentioned above if you're not sure what this means. To begin the chat, use the call:
 
@@ -53,7 +56,7 @@ The other thing the `chat_begin` call does is reset heart points the player has 
 call chat_begin("hack", resetHP=False)
 ```
 
-Besides preventing the program from resetting heart points, if `resetHP = False` the program will also assume you're calling `chat_begin` in the middle of a chatroom and thus don't want the participants reset. Otherwise, the list of participants shown at the top of the screen during a chatroom will also display people who have entered and then exited the chatroom. If you're not calling `chat_begin` in the middle of a chatroom, you usually want `resetHP` to be `True`. 
+Besides preventing the program from resetting heart points, if `resetHP = False` the program will also assume you're calling `chat_begin` in the middle of a chatroom and thus don't want the participants reset. Otherwise, the list of participants shown at the top of the screen during a chatroom will also display people who have entered and then exited the chatroom. If you're not calling `chat_begin` in the middle of a chatroom, you usually want `resetHP` to be `True`.
 
 So now that the chat is set up, you probably want to play some music. Music is played like so:
 

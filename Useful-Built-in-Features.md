@@ -1,4 +1,6 @@
-Besides just modifying the code, the program has some extra features built into the Settings screen specific to this program. Many are useful when creating new content. 
+# Useful Built-in Features
+
+Besides just modifying the code, the program has some extra features built into the Settings screen specific to this program. Many are useful when creating new content.
 
 ## VN Dialogue Settings
 
@@ -12,7 +14,7 @@ Besides just modifying the code, the program has some extra features built into 
 
 ## VN Skip Settings
 
-**Unseen Text** – By default, this option is checked. If unchecked, the program will stop skipping/stop Max Speed when it comes across text you've never seen before. It remembers which text you have seen across playthroughs. 
+**Unseen Text** – By default, this option is checked. If unchecked, the program will stop skipping/stop Max Speed when it comes across text you've never seen before. It remembers which text you have seen across playthroughs.
 
 **After Choices** – By default, this option is also checked. If unchecked, the game will stop Max Speed/skipping after you make a choice and you will need to press the Skip/Max Speed button again.
 

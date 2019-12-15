@@ -1,3 +1,4 @@
+# Credits and Acknowledgements
 
 I'd like to thank the following people for their contribution to this project:
 
