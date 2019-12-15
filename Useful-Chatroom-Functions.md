@@ -1,6 +1,6 @@
 # Useful Chatroom Functions
 
-**You can see many of these functions in use in [tutorial_1_chatroom.rpy](https://github.com/shawna-p/mysterious-messenger/blob/master/game/tutorial_day_scripts/tutorial_1_example.rpy "tutorial_1_example")**
+**You can see many of these functions in use in [tutorial_1_chatroom.rpy](https://github.com/shawna-p/mysterious-messenger/blob/master/game/tutorial_day_scripts/tutorial_1_chatroom_.rpy "tutorial_1_chatroom")**
 
 ## How to let the player make a choice
 
