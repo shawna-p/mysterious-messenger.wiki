@@ -10,3 +10,4 @@
     3. [[Using the Chatroom Spreadsheet]]
     4. [[Creating an "Opening" Chatroom]]
     5. [[Expired Chatrooms and Real-Time Mode]]
+    6. [[Timed Menus]]
