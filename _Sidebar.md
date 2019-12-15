@@ -5,9 +5,24 @@
 * [[Useful Built-in Features]]
 
 1. **Chatrooms**
-    1. [[Creating a Chatroom]]
-    2. [[Useful Chatroom Functions]]
-    3. [[Using the Chatroom Spreadsheet]]
-    4. [[Creating an "Opening" Chatroom]]
-    5. [[Expired Chatrooms and Real-Time Mode]]
-    6. [[Timed Menus]]
+   1. [[Creating a Chatroom]]
+   2. [[Useful Chatroom Functions]]
+   3. [[Using the Chatroom Spreadsheet]]
+   4. [[Creating an "Opening" Chatroom]]
+   5. [[Expired Chatrooms and Real-Time Mode]]
+   6. [[Timed Menus]]
+2. **Emails**
+   1. [[Writing an Email Chain]]
+   2. [[Inviting a Guest]]
+   3. [[How Emails Work]]
+3. **Phone Calls**
+   1. [[Writing Incoming Calls]]
+   2. [[Writing a Phone Call]]
+   3. [[Changing a Character's Voicemail]]
+4. **Text Messages**
+   1. [[Regular Text Messages]]
+      1. [[Writing Text Messages]]
+      2. [[How Text Message Delivery Works]]
+   2. [[Real-Time Text Conversations]]
+      1. [[Beginning a Text Conversation]]
+      2. [[Leaving Real-Time Text Conversations]]
