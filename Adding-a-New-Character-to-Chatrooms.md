@@ -34,7 +34,7 @@ heart_color | The colour of the heart icon that appears when awarding the player
 cover_pic | Bob's cover photo on his profile screen | "Cover Photos/bob_cover.png"
 status | Bob's status update | "I ate a sandwich today."
 bubble_color | Optional; if this is not defined you must have an image in `game/images/Bubble/` called `b-Bubble.png`. If this argument is given a colour, it will instead dynamically colour a speech bubble to be that colour. | "#ffddfc"
-glow_color | Same as above. If not given, there should be an image in `game/images/Bubble` called `b-Glow.png`. | "d856cd"
+glow_color | Same as above. If not given, there should be an image in `game/images/Bubble` called `b-Glow.png`. | "#d856cd"
 homepage_pic | The picture to display on the home screen which the player clicks on to view Bob's profile. This should generally be a headshot of Bob with a transparent background. | "Profile Pics/main_profile_bob.png"
 phone_char | The Character object you defined for Bob for phone calls. See [[Allowing a New Character to Make Phone Calls]] || b_phone
 vn_char | The Character object you defined for Bob for VN sections. See [[Adding a New Character to VNs]]
@@ -44,7 +44,7 @@ Those are the main variables you should set when defining a new character. There
 Field | Description | Example |
 ------|-------------|---------|
 voicemail | The label to jump to for this character's voicemail | "voicemail_1"
-right_msgr | Indicates this character should appear on the right side of the messenger (usually False for everyone but the MC) | True
+right_msgr | Indicates this character should appear on the right side of the messenger (usually False for everyone but the MC) | False
 emote_list | A list of all the character's emojis. Currently unused. | False
 
 Finally, below all the ChatCharacter definitions, there is a variable

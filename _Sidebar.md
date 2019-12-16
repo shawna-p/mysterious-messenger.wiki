@@ -27,7 +27,7 @@
       1. [[Beginning a Text Conversation]]
       2. [[Leaving Real-Time Text Conversations]]
 5. **Visual Novel Mode (Story Mode)**
-   1. [[Setting up a VN Mode section]]
+   1. [[Writing a VN section]]
    2. [[Adding Music and SFX]]
    3. [[Positioning Characters]]
    4. [[Changing Outfits and Expressions]]
