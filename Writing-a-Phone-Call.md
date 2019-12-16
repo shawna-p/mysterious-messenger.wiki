@@ -46,6 +46,23 @@ All phone dialogue looks the same regardless of the speaking character (with the
 
 You may also find Ren'Py's "monologue mode" helpful, since unlike in VN mode, you won't be switching between expressions or different speakers very often. See `tutorial_chat_outgoing_y` in [tutorial_5_coffee.rpy](https://github.com/shawna-p/mysterious-messenger/blob/master/game/tutorial_day_scripts/tutorial_5_coffee.rpy "tutorial_5_coffee") for an example of this.
 
+## Writing Menus in Phone Calls
+
+Writing a menu to provide a choice to the player works nearly the same way as a chatroom, with the exception of the line `extend ''` right after the `menu:` statement:
+
+```py
+menu:
+    extend ''
+    "Choice 1":
+        m "Choice 1"
+    "Choice 2":
+        m "Choice 2"
+```
+
+This shows the dialogue said just before the menu behind the choice screen
+
+## Ending a Phone Call
+
 At the end of your phone call label, type
 
 ```py
