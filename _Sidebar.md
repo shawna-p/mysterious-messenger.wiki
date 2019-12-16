@@ -33,3 +33,7 @@
    4. [[Changing Outfits and Expressions]]
 6. **Creating New Characters**
    1. [[Adding a New Character to Chatrooms]]
+   2. [[Adding a New Character to VNs]]
+   3. [[Adding a New Character to Phone Calls]]
+   4. [[Adding or Removing CG Albums]]
+   5. [[Adding Spaceship Thoughts for a New Character]]
