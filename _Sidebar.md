@@ -37,3 +37,5 @@
    3. [[Adding a New Character to Phone Calls]]
    4. [[Adding or Removing CG Albums]]
    5. [[Adding Spaceship Thoughts for a New Character]]
+7. **Setting Up a Route**
+   1. [[Setting up Sequential Chatrooms]]
