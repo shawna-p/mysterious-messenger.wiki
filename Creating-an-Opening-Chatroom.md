@@ -1,4 +1,4 @@
-# Creating a Chatroom
+# Creating an Opening Chatroom
 
 **Example files to look at: [tutorial_0_introduction.rpy](https://github.com/shawna-p/mysterious-messenger/blob/master/game/tutorial_day_scripts/tutorial_0_introduction.rpy "tutorial_0_introduction")**
 

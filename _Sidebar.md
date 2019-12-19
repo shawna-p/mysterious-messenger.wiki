@@ -39,3 +39,5 @@
    5. [[Adding Spaceship Thoughts for a New Character]]
 7. **Setting Up a Route**
    1. [[Setting up Sequential Chatrooms]]
+   2. [[Post-Chatroom Content]]
+   3. [[Plot Branches]]
