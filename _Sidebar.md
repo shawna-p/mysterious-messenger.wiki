@@ -8,7 +8,7 @@
    1. [[Creating a Chatroom]]
    2. [[Useful Chatroom Functions]]
    3. [[Using the Chatroom Spreadsheet]]
-   4. [[Creating an "Opening" Chatroom]]
+   4. [[Creating an Opening Chatroom]]
    5. [[Expired Chatrooms and Real-Time Mode]]
    6. [[Timed Menus]]
 2. **Emails**
@@ -41,3 +41,5 @@
    1. [[Setting up Sequential Chatrooms]]
    2. [[Post-Chatroom Content]]
    3. [[Plot Branches]]
+   4. [[Creating the Party]]
+   5. [[Ending a Route]]

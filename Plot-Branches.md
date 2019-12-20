@@ -37,7 +37,7 @@ In practice, this looks like the following:
 default bob_bad_end_1 = ["Bad Story End 1",
     RouteDay('7th', [ChatHistory(...),
                      ChatHistory(...),
-                     (...)], 
+                     (...)],
              branch_vn=VNMode('bob_bad_story_end_1', b))]
 ```
 
