@@ -43,3 +43,11 @@
    3. [[Plot Branches]]
    4. [[Creating the Party]]
    5. [[Ending a Route]]
+   6. [[Customizing the Route Select Screen]]
+   7. [[Unlockable Routes]]
+8. **Miscellaneous**
+   1. [[Pronoun Integration]]
+   2. [[Custom Emojis]]
+   3. [[Spaceship Thoughts]]
+   4. [[Adding new Ringtones]]
+   5. [[Hacked Effects]]
