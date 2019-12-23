@@ -1,6 +1,6 @@
 # Useful Chatroom Functions
 
-**You can see many of these functions in use in [tutorial_1_chatroom.rpy](https://github.com/shawna-p/mysterious-messenger/blob/master/game/tutorial_day_scripts/tutorial_1_chatroom_.rpy "tutorial_1_chatroom")**
+**You can see many of these functions in use in [tutorial_1_chatroom.rpy](https://github.com/shawna-p/mysterious-messenger/blob/master/game/tutorial_day_scripts/tutorial_1_chatroom.rpy "tutorial_1_chatroom")**
 
 ## How to let the player make a choice
 
@@ -30,7 +30,7 @@ However, the MC doesn't need to send a message after a choice, or you can have o
 
 heart_icon |
 -----------|
-`heart_icon(character, bad=False)` |
+`character, bad=False` |
 
 To show heart icons to the player and award them heart points, use
 
@@ -51,7 +51,7 @@ where `s` is the variable of the character whose heart point you'd like to show.
 * y (Yoosung)
 * z (Zen)
 
-If you'd like to add your own character to give a heart point to, see [[Creating New Characters]]. Both Ray and Saeran's heart points count towards the same character.
+If you'd like to add your own character to give a heart point to, see [[Adding a New Character to Chatrooms]]. Both Ray and Saeran's heart points count towards the same character.
 
 There is also an optional second argument in the `heart_icon` call:
 
@@ -130,7 +130,7 @@ $ ja.cover_pic = 'Cover Photos/Jaehee/your-pic.jpg'
 
 where `ja` is the character whose cover photo you'd like to change, and `'Cover Photos/Jaehee/your-pic.jpg'` is the path to the cover photo you'd like to update to. Cover photos should be 750x672 pixels.
 
-You should usually change a character's cover photo at the beginning of a chatroom, just after the `chat_begin` call, as you do when changing a character's profile photo.
+You should usually change a character's cover photo at the beginning of a chatroom, just after the `chat_begin` call, as you do when changing a character's profile photo. Don't forget to do this both for the regular chatroom and the expired chatroom, if applicable.
 
 ## How to update a character's status
 
