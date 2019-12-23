@@ -16,8 +16,8 @@
    2. [[Inviting a Guest]]
    3. [[How Emails Work]]
 3. **Phone Calls**
-   1. [[Writing Incoming Calls]]
-   2. [[Writing a Phone Call]]
+   1. [[Writing a Phone Call]]
+   2. [[Adding Incoming Calls]]
    3. [[Changing a Character's Voicemail]]
 4. **Text Messages**
    1. [[Regular Text Messages]]
