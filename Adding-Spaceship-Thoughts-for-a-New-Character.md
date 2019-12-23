@@ -7,7 +7,7 @@ For the purposes of this tutorial, these examples will show how to add a charact
 At the end of the declarations, add another image for Bob, using his file_id for the name + "_spacethought".
 
 ```py
-image b_spacethought = "Menu Screens/Spaceship/z_spacethought.png"
+image b_spacethought = "Menu Screens/Spaceship/b_spacethought.png"
 ```
 
 This image should be 651x374 pixels and will be shown behind the thought the character has when the spaceship icon is clicked.
