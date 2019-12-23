@@ -44,7 +44,7 @@ jump chat_end
 
 to finish off the label.
 
-If you want to have characters [send text messages](Regular-Text-Messages.md) after the introductory chat, or you'd like to [make phone calls available or trigger an incoming call](Writing-Incoming-Calls.md) after this chatroom, it's taken care of the same way as usual, except the label you use is called `starter_chat` __not__ `start`. So incoming calls should look like
+If you want to have characters [send text messages](https://github.com/shawna-p/mysterious-messenger/wiki/Regular-Text-Messages) after the introductory chat, or you'd like to [make phone calls available or trigger an incoming call](https://github.com/shawna-p/mysterious-messenger/wiki/Writing-Incoming-Calls) after this chatroom, it's taken care of the same way as usual, except the label you use is called `starter_chat` __not__ `start`. So incoming calls should look like
 
 ```py
 label starter_chat_incoming_ja:
