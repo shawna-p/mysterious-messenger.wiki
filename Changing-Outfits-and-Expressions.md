@@ -47,7 +47,7 @@ v "More dialogue
 
 The second `show` statement remembers the attributes `v` was shown with previously, namely `front mint_eye hood_up` since the `thinking` expression replaces the `worried` expression. So he will still be shown in his front position with the mint_eye cloak and his hood_up, just with the `thinking` expression.
 
-## Expression Shorthand
+## Attribute Shorthand
 
 There is also another way of simplifying showing characters even further -- since characters are defined with an "image" tag in mind, after showing them on screen the first time you can change tags directly during dialogue like so:
 
