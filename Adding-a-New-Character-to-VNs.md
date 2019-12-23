@@ -25,6 +25,7 @@ window_background | The image used for the background of this character's dialog
 voice_tag | The voice tag associated with this character. Allows players to switch voice acting for this character on and off. This should be Bob's file_id + "_voice" | "b_voice" |
 
 Optionally, you can also include the argument `who_color`. This changes the colour of the character's name above their dialogue when they speak.
+
 Field | Description | Example |
 ------|-------------|---------|
 who_color | Changes the colour of the character's name when they speak | "#fff5ca" |
