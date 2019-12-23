@@ -1,6 +1,6 @@
 # Hacked Effects
 
-In your route, you may want to cause the program to appear as though it has been hacked. There are a few features to help you achieve this look. First, there is a variable called `hacked_effect` that, if set to `True`, will cause the chatroom timeline to ahve additonal "broken" backgrounds, and will also show a glitchy screen tear effect every 10 seconds or so. You can set this variable to `True` at any point during your route; simply include the line
+In your route, you may want to cause the program to appear as though it has been hacked. There are a few features to help you achieve this look. First, there is a variable called `hacked_effect` that, if set to `True`, will cause the chatroom timeline to have additional "broken" backgrounds, and will also show a glitchy screen tear effect every 10 seconds or so. You can set this variable to `True` at any point during your route; simply including the line
 
 ```
 $ hacked_effect = True
