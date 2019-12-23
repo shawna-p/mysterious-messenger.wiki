@@ -48,13 +48,13 @@ Underneath your label, begin with
 call vn_begin
 ```
 
-This sets some important variables before the VN. Next, set the background for your VN. It begins as back.
+This sets some important variables before the VN. Next, set the background for your VN. It begins as black.
 
 ```py
 scene bg rika_apartment with fade
 ```
 
-where `bg rika_apartment` is a pre-defined variable you can find in [vn_mode.rpy](https://github.com/shawna-p/mysterious-messenger/blob/master/game/vn_mode.rpy "vn_mode.rpy") or define yourself. Backgrounds should be `750x1334` pixels. `with fade` indicates the background should fade in from black.
+where `bg rika_apartment` is a pre-defined variable you can find in [vn_mode.rpy](https://github.com/shawna-p/mysterious-messenger/blob/master/game/vn_mode.rpy "vn_mode.rpy") or one you defined yourself. Backgrounds should be `750x1334` pixels. `with fade` indicates the background should fade in from black.
 
 If you want the player to have a moment to look at the background before you move on, you can write `pause` after showing the image, e.g.
 
@@ -86,4 +86,4 @@ You award heart points to a player the same way as you would anywhere else:
 call heart_icon(ja)
 ```
 
-where ja is the variable of the character you're awarding a heart point to.
+where `ja` is the variable of the character you're awarding a heart point to.
