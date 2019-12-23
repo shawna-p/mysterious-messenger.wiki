@@ -13,7 +13,7 @@ A brief overview of the steps required (more detail below): |
 > 1. Write the chatroom (you may want to use `Script Generator.xlsx`)
 > 1. End the chatroom with `jump chat_end`
 
-The first thing you should do when creating a chatroom is create a new `.rpy` file and name it something descriptive so you'll know where to find that chatroom. If you're planning on making a lot of chatrooms (say, for a route), you should come up with a consistent naming scheme such as `day_1_chatroom-3.rpy` or `chatroom_1_3.rpy`so it's easier to find the correct files later on.
+The first thing you should do when creating a chatroom is create a new `.rpy` file and name it something descriptive so you'll know where to find that chatroom. If you're planning on making a lot of chatrooms (say, for a route), you should come up with a consistent naming scheme such as `day_1_chatroom_3.rpy` or `chatroom_1_3.rpy`so it's easier to find the correct files later on.
 
 In your newly created `.rpy` file, start off by making a label:
 
@@ -31,7 +31,7 @@ call chat_begin("earlyMorn")
 
 chat_begin |
 -----------|
-`chat_begin(background, clearchat=True, resetHP=True)` |
+`background, clearchat=True, resetHP=True` |
 
 The text in quotes tells the program what background to use. Your options are:
 
