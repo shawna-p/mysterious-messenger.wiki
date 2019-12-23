@@ -11,7 +11,7 @@ A brief overview of the steps required (more detail below): |
 > 4. End the text chain with `call compose_text_end('menu1')` where `'menu1'` is an optional label to jump to to allow the player to reply to the message
 > 5. End the entire `after_` label with the line `return`
 > 6. Create a label for the reply (e.g. `label menu1:`) and begin with `call text_begin(s)` where `s` is the variable for the character sending the message
-> 7. Add a menu and optionally award the player with a heart point
+> 7. Add a menu and optionally award the player a heart point
 > 8. (Optional) Allow the player to reply to the text message again by writing `$ s.text_label = 'menu2'` where `s` is the variable for the character sending the message and `'menu2'` is the name of the menu to jump to to let the player reply to the message. Repeat steps 6-9 for this new label.
 > 9. Finish the reply label with `jump text_end`
 
