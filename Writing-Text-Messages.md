@@ -105,7 +105,7 @@ $ s.text_label = "menu2"
 
 where `s` is the variable of the character in the conversation and `"menu2"` is the label to jump to for the player to continue replying. You could also include this line nested under a specific menu option in case you only want the player to be able to continue replying if they pick a certain response.
 
-A text conversation with two replies might look like the following:
+A text message conversation with two replies might look like the following:
 
 ```py
 label after_my_chatroom:
