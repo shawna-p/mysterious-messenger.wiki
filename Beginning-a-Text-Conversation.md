@@ -46,7 +46,7 @@ where `'convo1'` is the name of the label to jump to to continue the text messag
 
 You can repeat this for as many text conversations as you'd like to have, beginning each with `call compose_text(r, real_time=True)` and ending with `call compose_text_end('convo1')`, of course swapping out the character variables and label names for different values.
 
-Next, create a label with the name you passed it in `compose_text_end` and begin it with `call text_begin(r)` where r is the variable of the character who is in the conversation.
+Next, create a label with the name you passed it in `compose_text_end` and begin it with `call text_begin(r)` where `r` is the variable of the character who is in the conversation.
 
 ```py
 label convo1:
