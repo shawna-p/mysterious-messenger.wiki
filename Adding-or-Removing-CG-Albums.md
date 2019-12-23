@@ -16,7 +16,7 @@ under the persistent definitions, and then add
 default b_album = []
 ```
 
-under the regular definitions. The name of this album should be Bob's file_id + "album".
+under the regular definitions. The name of this album should be Bob's file_id + "_album".
 
 Finally, in the definition for `all_albums`, add a line for Bob e.g.
 
