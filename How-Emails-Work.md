@@ -6,7 +6,7 @@ After you define your guest and invite them to the party, the guest will immedia
 
 If the player *does* reply to the email, the program will calculate when it should return the guest's reply. For example, if there are 30 chatrooms left to be played through, and this is the first email reply in the chain (there are up to three total replies in a successful email chain), the program will determine that the maximum number of chatrooms it can wait before delivering the guest's reply is `30 / 3 = 10` chatrooms. It will then generate a number between 10 and `10 - 7 = 3`, and that number will be the number of chatrooms the program will wait before delivering the guest's reply to the player's inbox. This number is stored in the field `deliver_reply` and is decreased by 1 after every completed chatroom or VN.
 
-The guest's odds of attending the player depend on several factors:
+The guest's odds of attending the party depend on several factors:
 
 * If the player chooses the wrong response to the guests very first email, the guest will not attend the party
 * If the guest's email chain has timed out, the guest will not attend the party
