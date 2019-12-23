@@ -7,7 +7,7 @@ A brief overview of the steps required (more detail below): |
 
 > 1. Create a new `.rpy` file (Optional, but recommended)
 > 1. Create a label for the chatroom
->     1. You may also want to fill this in to the `Script Generator.xlsx spreadsheet` so you can set up your route later (see [[Setting Up a Route]])
+>     1. You may also want to fill this in to the `Script Generator.xlsx spreadsheet` so you can set up your route later (see [[Setting up Sequential Chatrooms]])
 > 1. After the label, write `call chat_begin('noon')` where `'noon'` is replaced by whatever time of day/background you want to use
 > 1. Add a `call play_music(yourmusic)` where `yourmusic` is replaced by the desired music variable
 > 1. Write the chatroom (you may want to use `Script Generator.xlsx`)
