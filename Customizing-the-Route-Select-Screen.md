@@ -44,11 +44,11 @@ screen route_select_screen():
                 style 'route_select_vbox'
                 button:
                     style 'route_select_button'
-                    action Jump('casual_route_start')
+                    action Start('casual_route_start')
                     text "Casual Route" style 'menu_text_small' align (0.5, 0.5)
                 button:
                     style 'route_select_button'
-                    action Jump('deep_route_start')
+                    action Start('deep_route_start')
                     text "Deep Route" style 'menu_text_small' align (0.5, 0.5)
 
 style route_select_vbox:
@@ -86,7 +86,7 @@ $ current_chatroom = ChatHistory('Starter Chat', 'casual_starter_chat', '00:00')
 
 which tells the program that the `after_` label will be located at `after_casual_starter_chat`.
 
-If you do not want an introductory chatroom, and would instead like the player to begin in the chat hub where they can begin playing after selecting a chatroom from the day list, you still need to include some code after the label you told the program to jump to. For example, if you want the casual story route to jump right to the chat hub after selecting "Casual Route" from the route select screen, your label should look like the following:
+If you do not want an introductory chatroom, and would instead like the player to begin in the chat hub where they can begin playing after selecting a chatroom from the day list, you still need to include some code after the label you told the program to start the game at. For example, if you want the casual story route to jump right to the chat hub after selecting "Casual Route" from the route select screen, your label should look like the following:
 
 ```py
 label casual_route_start:

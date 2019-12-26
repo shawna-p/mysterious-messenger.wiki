@@ -40,7 +40,7 @@ vbox:
     style 'route_select_vbox'
     button:
         style 'route_select_button'
-        action Jump('casual_route_start')
+        action Start('casual_route_start')
         text "Casual Route" style 'menu_text_small' align (0.5, 0.5)
     button:
         style 'route_select_button'
@@ -49,7 +49,7 @@ vbox:
             action Show("confirm", message="This route is locked until you've completed the Tutorial Good End.", yes_action=Hide('confirm'))
             hover_foreground None
         else:
-            action Jump('deep_route_start')
+            action Start('deep_route_start')
         text "Deep Route" style 'menu_text_small' align (0.5, 0.5)
 ```
 
@@ -64,12 +64,12 @@ vbox:
     style 'route_select_vbox'
     button:
         style 'route_select_button'
-        action Jump('casual_route_start')
+        action Start('casual_route_start')
         text "Casual Route" style 'menu_text_small' align (0.5, 0.5)
     if persistent.tutorial_good_end_complete:
         button:
             style 'route_select_button'
-            action Jump('deep_route_start')
+            action Start('deep_route_start')
             text "Deep Route" style 'menu_text_small' align (0.5, 0.5)
 ```
 
