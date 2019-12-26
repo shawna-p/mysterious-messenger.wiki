@@ -8,20 +8,20 @@ For any CG you would like to show in-game, you must first go to [gallery.rpy](ht
 
 First, define the image:
 
-```py
+```renpy
 image cg common_4 = "CGs/common_album/cg-4.png"
 ```
 
 The name of the cg must be `cg` + the name of the album it is found in, minus "album", plus an underscore and some ID such as a number or a descriptor of the cg. Other possible definitions could be
 
-```py
+```renpy
 image cg common_flower = "CGs/common_album/cg-flower.png"
 image cg ju_meeting = "CGs/ju_album/ju-meeting.png"
 ```
 
 After defining your image, you must add it to the correct album. See [[Adding or Removing CG Albums]] for more on creating new albums as well.
 
-```py
+```renpy
 default common_album = [
     Album("cg common_1"),
     Album("cg common_2"),
@@ -32,7 +32,7 @@ default common_album = [
 
 In this example, no thumbnail was added. However, if you want to define a particular image thumbnail for this CG, the `Album` object might look like
 
-```py
+```renpy
 Album("cg common_4", "CGs/thumbnails/common_4_thumbnail.png")
 ```
 
@@ -42,13 +42,13 @@ The way you will show CGs differs depending on where you show it.
 
 To show a CG in the chatroom, simply put the name of the CG in the character's dialogue e.g.
 
-```py
+```renpy
 s "cg common_4" (img=True)
 ```
 
 or
 
-```py
+```renpy
 s "common_4" (img=True)
 ```
 
@@ -58,13 +58,13 @@ You must ensure that the argument `img=True` accompanies the dialogue. The progr
 
 All you need to do to have an image unlock after showing it in a Visual Novel section is to show it to the player. This can be done either through
 
-```py
+```renpy
 scene cg common_4
 ```
 
 or
 
-```py
+```renpy
 show cg common_4
 ```
 
@@ -72,7 +72,7 @@ whichever is appropriate for that section. Unlike `show`, `scene` will clear the
 
 If you need to, you can also hide the CG by writing
 
-```py
+```renpy
 hide cg
 ```
 

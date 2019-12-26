@@ -17,7 +17,7 @@ There are a few special things to note about timed answers:
 
 Writing timed menus works very similarly to regular menus. Whenever you'd like the answer button to become available, include the line
 
-```py
+```renpy
 call continue_answer("menu1", 8)
 ```
 
@@ -27,7 +27,7 @@ After calling `continue_answer`, you should write more dialogue that will contin
 
 Next, write the menu. To use timed menus, you need to give each menu a name so the program can jump to it when the player hits the answer button.
 
-```py
+```renpy
 if timed_choose:
     menu menu1:
         "Choice 1":

@@ -6,7 +6,7 @@ For the purposes of this tutorial, these examples will show how to add a charact
 
 You need to give Bob a Character object so he can speak in phone calls. A definition for Bob may look like the following:
 
-```py
+```renpy
 define b_phone = Character("Bob",
     kind=phone_character,
     voice_tag="b_voice")
@@ -24,6 +24,6 @@ See [Note on Voiced Characters](https://github.com/shawna-p/mysterious-messenger
 
 So long as you have passed your definition of `default b = ChatCharacter(...)` the variable `phone_char=b_phone`, you can now write dialogue for phone calls like so
 
-```py
+```renpy
 b "How are you, [name]?"
 ```

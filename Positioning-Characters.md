@@ -19,13 +19,13 @@ Not every position will work for every character due to spacing and differences 
 
 To show a character at a given position, write
 
-```py
+```renpy
 show jumin front at vn_right
 ```
 
 where `jumin front` is the name + attributes of the character you want to show (e.g. expressions, outfits, etc), and `vn_right` is the position to show them in. You can also add a transition like so:
 
-```py
+```renpy
 show jumin side happy at vn_left with ease
 ```
 

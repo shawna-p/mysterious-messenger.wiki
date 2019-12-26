@@ -6,7 +6,7 @@ For the purposes of this tutorial, these examples will show how to add a charact
 
 You need to give Bob a Character object so he can speak in VN mode (Story mode). A definition for Bob may look like the following:
 
-```py
+```renpy
 default b_vn = Character("Bob",
     kind=vn_character,
     image="bob",
@@ -34,7 +34,7 @@ who_color | Changes the colour of the character's name when they speak | "#fff5c
 
 If you don't want to include a `voice_tag` for Bob, you will also need to modify a line in [screens_settings.rpy](https://github.com/shawna-p/mysterious-messenger/blob/master/game/screens_settings.rpy "screens_settings.rpy") under the screen `preferences()`. Partway down there is a `frame` containing the toggles for all voiced characters. In particular:
 
-```py
+```renpy
 vbox:
     box_wrap True
     box_wrap_spacing 10

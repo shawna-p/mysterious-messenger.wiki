@@ -13,7 +13,7 @@ To set up a route, you need to first define a list of `RouteDay` objects. Each `
 
 At its most basic level, your definition will look as follows:
 
-```py
+```renpy
 default my_route_good_end = [ "Good End",
     RouteDay("1st"),
     RouteDay("2nd"),
@@ -86,13 +86,13 @@ vn_after_branch | True if the chatroom this is attached to has a VN that should 
 
 A typical `ChatHistory` object, then, might look like the following:
 
-```py
+```renpy
 ChatHistory("Welcome to the RFA!", "day_1_chatroom_1", "00:05", [s])
 ```
 
 This defines a `ChatHistory` object whose title is `"Welcome to the RFA!"`. The label you need to put the chatroom in is called `day_1_chatroom_1` (so, somewhere in your program you should have
 
-```py
+```renpy
 label day_1_chatroom_1:
     call chat_begin('earlyMorn')
 ```
@@ -101,7 +101,7 @@ etc). The chatroom triggers at 00:05, or 12:05 AM. The character `s` starts in t
 
 A chatroom with a plot branch following it may look like the following:
 
-```py
+```renpy
 ChatHistory("Suspicious Happenings...", "day_7_chatroom_8", "19:32", [ja, z], save_img='z', plot_branch=PlotBranch(True))
 ```
 
@@ -109,7 +109,7 @@ This defines a `ChatHistory` object whose title is `"Suspicious Happenings..."`,
 
 All in all, a full route definition may look like the following:
 
-```py
+```renpy
 default bob_good_end = ["Good End",
     RouteDay('1st',
         [ChatHistory('Welcome!', 'day_1_chatroom_1', '00:01'),
@@ -155,7 +155,7 @@ has_end_title | True if this route has a "title" at the beginning of its definit
 
 Therefore a Route definition for a special New Year's Eve route with endings for each of the characters as well as a normal ending might look like so:
 
-```py
+```renpy
 default new_years_route = Route(
     default_branch=new_years_normal_end,
     branch_list=[new_years_ju, new_years_ja,

@@ -19,19 +19,19 @@ A brief overview of the steps required (more detail below): |
 
 To have character text the player after a chatroom, the program looks for a label with a specific naming convention. For example, if your chatroom is called
 
-```py
+```renpy
 label my_chatroom:
 ```
 
 then you need to create a label called
 
-```py
+```renpy
 label after_my_chatroom:
 ```
 
 Next, write
 
-```py
+```renpy
 call compose_text(s)
 ```
 
@@ -39,7 +39,7 @@ where `s` is the variable for the character who is sending the message. You can 
 
 Finally, end the message with
 
-```py
+```renpy
 call compose_text_end('menu1')
 ```
 
@@ -47,7 +47,7 @@ where `'menu1'` is an optional parameter that tells the program to jump to that 
 
 Finally, end the `after_` label with the line
 
-```py
+```renpy
 return
 ```
 
@@ -57,7 +57,7 @@ If you passed `compose_text_end` an argument such as `'menu1'`, then you need to
 
 Create a new label for the reply as you named before.
 
-```py
+```renpy
 label menu1:
     call text_begin(s)
     menu:
@@ -77,7 +77,7 @@ You begin the label with `call text_begin(s)` where `s` is the variable of the c
 
 You can award the player heart points for a text message response the same way you do in chatrooms. For regular text messages, the player can only receive one heart point per message reply; any additional heart point calls will simply overwrite the first one. Awarding heart points looks like this:
 
-```py
+```renpy
 label menu1:
     call text_begin(s)
     menu:
@@ -99,7 +99,7 @@ In the above example, depending on the player's choice, they either receive a he
 
 If you want to allow the player to continue replying to a regular text messages, then before `jump text_end` you must include the line
 
-```py
+```renpy
 $ s.text_label = "menu2"
 ```
 
@@ -107,7 +107,7 @@ where `s` is the variable of the character in the conversation and `"menu2"` is 
 
 A text message conversation with two replies might look like the following:
 
-```py
+```renpy
 label after_my_chatroom:
     ## Text message to ja
     call compose_text(ja)

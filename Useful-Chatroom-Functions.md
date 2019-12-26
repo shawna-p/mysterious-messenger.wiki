@@ -4,7 +4,7 @@
 
 ## How to let the player make a choice
 
-```py
+```renpy
 call answer
 menu:
     "Choice 1":
@@ -34,7 +34,7 @@ heart_icon |
 
 To show heart icons to the player and award them heart points, use
 
-```py
+```renpy
 call heart_icon(s)
 ```
 
@@ -55,7 +55,7 @@ If you'd like to add your own character to give a heart point to, see [[Adding a
 
 There is also an optional second argument in the `heart_icon` call:
 
-```py
+```renpy
 call heart_icon(s, bad=True)
 ```
 
@@ -63,7 +63,7 @@ The `bad=True` argument tells the program that this heart is a "bad" heart icon 
 
 Similarly, to show a "heartbreak" icon with a character, write
 
-```py
+```renpy
 call heart_break(s)
 ```
 
@@ -71,7 +71,7 @@ where `s` is the variable of the character whose heart break you'd like to show.
 
 ## How to show a banner
 
-```py
+```renpy
 call banner('name of banner')
 ```
 
@@ -88,7 +88,7 @@ The names are case-sensitive when you call them.
 
 To get the message `Character has entered the chatroom` type:
 
-```py
+```renpy
 call enter(y)
 ```
 
@@ -96,7 +96,7 @@ where `y` is the variable of the character who is entering (see [How to show a h
 
 To get the message `Character has left the chatroom` type:
 
-```py
+```renpy
 call exit(y)
 ```
 
@@ -106,7 +106,7 @@ where `y` is the variable of the character who is exiting.
 
 To update a character's profile picture, use
 
-```py
+```renpy
 $ ja.prof_pic = 'Profile Pics/Jaehee/your-pic.jpg'
 ```
 
@@ -124,7 +124,7 @@ Updating the MC's profile picture is done differently. Currently the program has
 
 To update a character's cover photo, use
 
-```py
+```renpy
 $ ja.cover_pic = 'Cover Photos/Jaehee/your-pic.jpg'
 ```
 
@@ -136,7 +136,7 @@ You should usually change a character's cover photo at the beginning of a chatro
 
 To update a character's status, use
 
-```py
+```renpy
 $ ja.status = "This is my new status update."
 ```
 

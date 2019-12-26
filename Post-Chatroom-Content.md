@@ -6,13 +6,13 @@ If there is anything you would like to have occur after a chatroom, or any addit
 
 For example, if your chatroom is called
 
-```py
+```renpy
 label my_chatroom:
 ```
 
 then the "after label" should be called
 
-```py
+```renpy
 label after_my_chatroom:
 ```
 

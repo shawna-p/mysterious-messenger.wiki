@@ -12,13 +12,13 @@ Each chatroom you create should have both a "regular" version and an "expired" v
 
 To create the expired chatroom, simply take the name of the regular chatroom and add `_expired`. So, if your chatroom has the label
 
-```py
+```renpy
 label mychat:
 ```
 
 then the expired chatroom should have the label
 
-```py
+```renpy
 label mychat_expired:
 ```
 

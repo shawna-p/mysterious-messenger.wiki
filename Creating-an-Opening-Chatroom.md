@@ -6,7 +6,7 @@ When the player starts a new game, you may want to have an "introductory" chatro
 
 The line
 
-```py
+```renpy
 $ new_route_setup(route=tutorial_good_end)
 ```
 
@@ -14,7 +14,7 @@ tells the program to set the player on the previously-defined route `tutorial_go
 
 Next, you will see the line
 
-```py
+```renpy
 call new_incoming_call(PhoneCall(u, 'n/a'))
 ```
 
@@ -24,7 +24,7 @@ What follows is almost the exact same as any regular phone call: it begins with 
 
 Next is the line
 
-```py
+```renpy
 scene bg black
 ```
 
@@ -32,13 +32,13 @@ which is optional, but it cleans up the transition between the phone call and th
 
 Next, the chatroom begins as normal:
 
-```py
+```renpy
 call chat_begin('hack')
 ```
 
 You can add any of the usual chatroom functions to this, including the hack effects, background music, and heart icon calls, to name a few. It's filled out the same way as a regular chatroom, including
 
-```py
+```renpy
 jump chat_end
 ```
 
@@ -46,13 +46,13 @@ to finish off the label.
 
 If you want to have characters [send text messages](https://github.com/shawna-p/mysterious-messenger/wiki/Regular-Text-Messages) after the introductory chat, or you'd like to [make phone calls available or trigger an incoming call](https://github.com/shawna-p/mysterious-messenger/wiki/Writing-a Phone-Call) after this chatroom, it's taken care of the same way as usual, except the label you use is called `starter_chat` __not__ `start`. So incoming calls should look like
 
-```py
+```renpy
 label starter_chat_incoming_ja:
 ```
 
 and post-chatroom things (including text messages) will be taken care of in the
 
-```py
+```renpy
 label after_starter_chat:
 ```
 

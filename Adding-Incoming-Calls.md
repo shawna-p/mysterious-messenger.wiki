@@ -4,13 +4,13 @@
 
 To trigger an incoming call, there is a specific naming convention for the label. If your chatroom is called
 
-```py
+```renpy
 label my_chatroom:
 ```
 
 then to trigger an incoming call, you must create a label called
 
-```py
+```renpy
 label my_chatroom_incoming_ja:
 ```
 

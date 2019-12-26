@@ -4,7 +4,7 @@
 
 If you'd like to add your own emojis to the game, you need to add a few lines to the `emoji_lookup` dictionary found in [emoji_definitions.rpy](https://github.com/shawna-p/mysterious-messenger/blob/master/game/emoji_definitions.rpy). Emojis are saved as separate `.png` files, and are found in the `/Gifs` folder under `/images`. At the bottom of [emoji_definitions.rpy](https://github.com/shawna-p/mysterious-messenger/blob/master/game/emoji_definitions.rpy), you can see how to define an emoji.
 
-```py
+```renpy
 image jaehee_angry:
     "Gifs/Jaehee/emo_jaehee_angry1.png"
     0.5
@@ -17,7 +17,7 @@ Most emojis have the name of the character (e.g. `jaehee`) + the name for the ex
 
 Next, go to the `emoji_lookup` dictionary at the top of the file. You need to insert your own entry in order for the emoji to play sound when it's used in a chatroom.
 
-```py
+```renpy
 '{image=jaehee_angry}': 'audio/sfx/Emotes/Jaehee/jaehee_angry.mp3'
 ```
 
@@ -27,7 +27,7 @@ The right side after the colon is the path to the sound effect you want to play 
 
 Then, to show your emoji in the chatroom or in text messages, you just need to type
 
-```py
+```renpy
 ja "{image=jaehee_angry}" (img=True)
 ```
 

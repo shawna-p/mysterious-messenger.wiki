@@ -6,7 +6,7 @@ Voicemail is part of a character's definition. If the program determines theree 
 
 To update a character's voicemail, type
 
-```py
+```renpy
 $ ja.voicemail = 'voicemail_1'
 ```
 

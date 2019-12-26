@@ -12,31 +12,31 @@ For this example, a variable called `go_goes` will be defined for the three main
 
 First, in [variables.rpy](https://github.com/shawna-p/mysterious-messenger/blob/master/game/variables.rpy "variables.rpy") under the **Short Forms/Startup Variables** heading, add
 
-```py
+```renpy
 default go_goes = "go"
 ```
 
 Then in [screens_menu.rpy](https://github.com/shawna-p/mysterious-messenger/blob/master/game/screens_menu.rpy) under the function `set_pronouns()` add
 
-```py
+```renpy
 global go_goes
 ```
 
 at the top of the function. Then under both `if persistent.pronoun == "female"` and `elif persistent.pronoun == "male"` add the line
 
-```py
+```renpy
 go_goes = "goes"
 ```
 
 and under `elif persistent.pronoun = "non binary"` add
 
-```py
+```renpy
 go_goes = "go"
 ```
 
 That is all! To use the new variable in dialogue, you can type
 
-```py
+```renpy
 y "Yeah, [they] said [they] usually [go_goes] out on Fridays."
 ```
 

@@ -14,19 +14,19 @@ A brief overview of the steps required (more detail below): |
 
 All phone call labels follow the same naming convention. If your chatroom is named
 
-```py
+```renpy
 label my_chatroom:
 ```
 
 then an incoming call should be named
 
-```py
+```renpy
 label my_chatroom_incoming_ja:
 ```
 
 and an outgoing call will be called
 
-```py
+```renpy
 label my_chatroom_outgoing_ja:
 ```
 
@@ -36,7 +36,7 @@ If the program finds the correct label, after the player has exited the chatroom
 
 Underneath your phone call label, begin the conversation by typing
 
-```py
+```renpy
 call phone_begin
 ```
 
@@ -50,7 +50,7 @@ You may also find Ren'Py's "monologue mode" helpful, since unlike in VN mode, yo
 
 Writing a menu to provide a choice to the player works nearly the same way as a chatroom, with the exception of the line `extend ''` right after the `menu:` statement:
 
-```py
+```renpy
 menu:
     extend ''
     "Choice 1":
@@ -65,7 +65,7 @@ This shows the dialogue said just before the menu behind the choice screen
 
 At the end of your phone call label, type
 
-```py
+```renpy
 jump phone_end
 ```
 

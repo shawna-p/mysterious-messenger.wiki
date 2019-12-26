@@ -16,7 +16,7 @@ While you are testing a route, there is also an option to toggle the `hacked_eff
 
 There is a special screen called the `tear` screen which will cause the screen to be split into several smaller pieces that are offset a little from their original position. It's used to create the hacked effect in the chatroom timeline screen, but can also be shown in the middle of any ordinary chatroom/phone call/VN Mode/etc. You can call it like so:
 
-```py
+```renpy
 call tear_screen(number=10, offtimeMult=0.4, ontimeMult=0.4, 
     offsetMin=-10, offsetMax=30, w_timer=0.18, p=0.5)
 ```
@@ -25,7 +25,7 @@ where `10` is the number of pieces to tear; `0.4` is the value for both `offtime
 
 You can also briefly show an image on-screen before showing the tear screen in order to have that image "torn" as well. For this, you can use the special screen `display_img`:
 
-```py
+```renpy
 show screen display_img([ ['vn_party', 200, 400] ])
 pause 0.0001
 call tear_screen(40, 0.4, 0.2, -100, 100, 0.3, 0.3)
@@ -40,7 +40,7 @@ The short pause after showing the `display_img` screen gives the program enough 
 
 The `hack_rectangle` screen will also help create a "hacked" effect. It will show several random rectangles on the screen, and works well when paired with the tear screen. For example:
 
-```py
+```renpy
 call hack_rectangle_screen(t=0.2, p=0.01)
 call tear_screen(number=10, offtimeMult=0.4, ontimeMult=0.2,
     offsetMin=-10, offsetMax=30, w_timer=0.18, p=0.18)
@@ -52,7 +52,7 @@ This will show the `hack_rectangle` screen for 0.2 seconds (`t=0.2`), and after 
 
 The program also has a screen called `white_squares` which randomly shows a sequence of white "static" squares on top of the screen. It is used for the chatroom select screen when `hacked_effect` is True. To call it, use
 
-```py
+```renpy
 call white_square_screen(t=0.16, p=0.17)
 ```
 
@@ -62,13 +62,13 @@ where `t=0.16` is how long to show the screen for (0.16 seconds) and `p=0.17` te
 
 Finally, there is also a screen called `invert` which will take a screenshot of the currently displayed screen and invert the colours:
 
-```py
+```renpy
 call invert_screen(t=0.19, p=0.2)
 ```
 
 where `t=0.19` is how long to show the screen for (0.19 seconds) and `p=0.2` is how long the program should pause for before continuing (0.2 seconds). This works well with screens that were previously mentioned. For example:
 
-```py
+```renpy
 call hack_rectangle_screen(t=0.2, p=0.01)
 call invert_screen(t=0.19, p=0.01)
 call tear_screen(number=10, offtimeMult=0.4, ontimeMult=0.2, 

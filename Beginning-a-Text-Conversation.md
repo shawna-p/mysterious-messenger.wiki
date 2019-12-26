@@ -16,19 +16,19 @@ A brief overview of the steps required (more detail below): |
 
 To have the characters begin a text conversation with the player after a chatroom, much like regular text messages, you need to have a label that follows a specific naming convention. For example, if your chatroom is called
 
-```py
+```renpy
 label my_chatroom:
 ```
 
 then you need to create a label called
 
-```py
+```renpy
 label after_my_chatroom:
 ```
 
 Then to begin writing the dialogue that will appear in the popup notifying the player of a new text message, begin with
 
-```py
+```renpy
 call compose_text(r, real_time=True)
 ```
 
@@ -38,7 +38,7 @@ You can then write the character's dialogue the way you would in a chatroom. The
 
 At the end of the initial messages, write
 
-```py
+```renpy
 call compose_text_end('convo1')
 ```
 
@@ -48,7 +48,7 @@ You can repeat this for as many text conversations as you'd like to have, beginn
 
 Next, create a label with the name you passed it in `compose_text_end` and begin it with `call text_begin(r)` where `r` is the variable of the character who is in the conversation.
 
-```py
+```renpy
 label convo1:
     call text_begin(r)
 ```
@@ -57,13 +57,13 @@ Next, write out the conversation just like a chatroom, including adding CGs, emo
 
 Finally, end the text conversation with
 
-```py
+```renpy
 jump text_end
 ```
 
 An example of a label to jump to for a real-time text conversation might look like the following:
 
-```py
+```renpy
 label convo1:
     call text_begin(r)
     r "Some sample text."

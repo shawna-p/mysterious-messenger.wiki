@@ -17,7 +17,7 @@ The first thing you should do when creating a chatroom is create a new `.rpy` fi
 
 In your newly created `.rpy` file, start off by making a label:
 
-```py
+```renpy
 label day1_1:
 ```
 
@@ -25,7 +25,7 @@ Don't forget the colon after the label name. Your label name also can't have any
 
 Next, it's time to begin the chatroom. Note that everything under the label __must be indented at least one level to the right__. Look at the example files mentioned above if you're not sure what this means. To begin the chat, use the call:
 
-```py
+```renpy
 call chat_begin("earlyMorn")
 ```
 
@@ -46,13 +46,13 @@ The text in quotes tells the program what background to use. Your options are:
 
 Note that it *is* case-sensitive, so you need to get the capitals right. The `chat_begin` function will also clear the chat log (aka your message history, so when you begin a new chatroom there are no messages on the screen at the beginning), but you can pass it a second argument so that it doesn't clear the chat log. That looks like this:
 
-```py
+```renpy
 call chat_begin("hack", clearchat=False)
 ```
 
 The other thing the `chat_begin` call does is reset heart points the player has gathered in chatrooms prior to that point. If you don't want this to happen, you need to tell it the `resetHP` argument is `False`:
 
-```py
+```renpy
 call chat_begin("hack", resetHP=False)
 ```
 
@@ -60,7 +60,7 @@ Besides preventing the program from resetting heart points, if `resetHP = False`
 
 So now that the chat is set up, you probably want to play some music. Music is played like so:
 
-```py
+```renpy
 call play_music(mystic_chat)
 ```
 
@@ -68,7 +68,7 @@ where `mystic_chat` can be replaced by the name of whatever music you want. Ther
 
 Finally, to end your chatroom, you need to write
 
-```py
+```renpy
 jump chat_end
 ```
 

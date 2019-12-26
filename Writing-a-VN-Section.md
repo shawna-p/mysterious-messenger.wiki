@@ -18,19 +18,19 @@ A brief overview of the steps required (more detail below): |
 
 First, much like creating a chatroom, you must create a label for the VN. For a Story Mode icon not associated with any character, you can just use the name of the chatroom + the suffix `_vn` and the program will know to set it up after that chatroom e.g.
 
-```py
+```renpy
 label my_chatroom:
 ```
 
 has the VN label
 
-```py
+```renpy
 label my_chatroom_vn:
 ```
 
 If you would instead like the VN to have a certain character's image associated with it, you must add another suffix: `_` + the file_id of that character e.g.
 
-```py
+```renpy
 label my_chatroom_vn_ju:
 ```
 
@@ -38,19 +38,19 @@ will show up in the program as a VN section associated with Jumin.
 
 Alternatively, you can also use the suffix `_party` to indicate a VN contains the party. This will look like
 
-```py
+```renpy
 label my_chatroom_party:
 ```
 
 Underneath your label, begin with
 
-```py
+```renpy
 call vn_begin
 ```
 
 This sets some important variables before the VN. Next, set the background for your VN. It begins as black.
 
-```py
+```renpy
 scene bg rika_apartment with fade
 ```
 
@@ -58,7 +58,7 @@ where `bg rika_apartment` is a pre-defined variable you can find in [vn_mode.rpy
 
 If you want the player to have a moment to look at the background before you move on, you can write `pause` after showing the image, e.g.
 
-```py
+```renpy
 scene bg rika_apartment with fade
 pause
 ```
@@ -67,7 +67,7 @@ pause
 
 Writing a menu in a VN is the same as it is in phone calls; that is, you need to write `extend ''` right after `menu:` and before the choices.
 
-```py
+```renpy
 menu:
     extend ''
     "Choice 1":
@@ -82,7 +82,7 @@ This tells the program to display the last line of dialogue underneath the choic
 
 You award heart points to a player the same way as you would anywhere else:
 
-```py
+```renpy
 call heart_icon(ja)
 ```
 

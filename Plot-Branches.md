@@ -33,7 +33,7 @@ If the branch you are trying to merge onto the main path has a VN that should ap
 
 In practice, this looks like the following:
 
-```py
+```renpy
 default bob_bad_end_1 = ["Bad Story End 1",
     RouteDay('7th', [ChatHistory(...),
                      ChatHistory(...),
@@ -47,13 +47,13 @@ In [route_setup.rpy](https://github.com/shawna-p/mysterious-messenger/blob/maste
 
 You need a way of telling the program which branching path to put the player on once they decide to go through the plot branch. You will tell the program what to do in the a label with the suffix `'_branch'`. So, if your chatroom is called
 
-```py
+```renpy
 label my_chatroom:
 ```
 
 then you will create a branch label
 
-```py
+```renpy
 label my_chatroom_branch:
 ```
 
@@ -61,13 +61,13 @@ In [tutorial_8_plot_branches.rpy](https://github.com/shawna-p/mysterious-messeng
 
 To change which route the player is on, you will either use the function call
 
-```py
+```renpy
 $ continue_route()
 ```
 
 which simply allows the player to continue along the "main" path, or you will use the function call
 
-```py
+```renpy
 $ merge_routes(bob_route)
 ```
 
@@ -75,6 +75,6 @@ where `bob_route` is the name of the variable where you defined the route you wa
 
 Finally, end the '_branch' label with
 
-```py
+```renpy
 jump plot_branch_end
 ```

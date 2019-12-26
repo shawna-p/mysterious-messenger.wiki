@@ -4,7 +4,7 @@ If you want to keep certain features "locked" until the player has fulfilled a c
 
 For this example, the program will check whether or not the player has successfully gotten the Good End in Tutorial day. First, define the variable:
 
-```py
+```renpy
 default persistent.tutorial_good_end_complete = False
 ```
 
@@ -12,14 +12,14 @@ default persistent.tutorial_good_end_complete = False
 
 A player who has gone through the Tutorial Good End will have finished the party VN called `tutorial_good_end_party` found in [tutorial_8_plot_branches.rpy](https://github.com/shawna-p/mysterious-messenger/blob/master/game/tutorial_day_scripts/tutorial_8_plot_branches.rpy "tutorial_8_plot_branches"). The last lines of that label are currently as follows:
 
-```py
+```renpy
 $ ending = 'good'
 jump vn_end_route
 ```
 
 This ends the route and takes the player back to the menu, so just before this you can set your variable to `True`.
 
-```py
+```renpy
 $ persistent.tutorial_good_end_complete = True
 $ ending = 'good'
 jump vn_end_route
@@ -35,7 +35,7 @@ If you only want to allow the player to access a route after a certain condition
 
 In this example, Deep Route will be shown as "locked" until after the player has completed the Good End of Tutorial Day. Everything in `route_select_screen` will remain as shown in [[Customizing the Route Select Screen]] except for the Deep Route button:
 
-```py
+```renpy
 vbox:
     style 'route_select_vbox'
     button:
@@ -59,7 +59,7 @@ After the player has completed the Tutorial Good End, the lock symbol will disap
 
 Alternatively you could also put the `if persistent.tutorial_good_end_complete` before the button for Deep Route, which would cause it to not be shown at all to a player who hasn't unlocked it yet.
 
-```py
+```renpy
 vbox:
     style 'route_select_vbox'
     button:
