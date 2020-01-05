@@ -50,7 +50,7 @@ Note that it *is* case-sensitive, so you need to get the capitals right. The `ch
 call chat_begin("hack", clearchat=False)
 ```
 
-The other thing the `chat_begin` call does is reset heart points the player has gathered in chatrooms prior to that point. If you don't want this to happen, you need to tell it the `resetHP` argument is `False`:
+The other thing the `chat_begin` call does is set the heart points the player has collected in this chatroom to zero. In general, this makes sure that if the player collected 15 heart points in the last chatroom, they start again at zero for this chatroom. Unless you are changing the chatroom background in the middle of a chatroom, you can usually leave this as True. If you don't want to set the chatroom heart points to zero, you need to tell it the `resetHP` argument is `False`:
 
 ```py
 call chat_begin("hack", resetHP=False)
