@@ -6,13 +6,13 @@ The party at the end of a route functions almost exactly the same as any other V
 
 To create the party, you just need to name the label correctly. If the chatroom before the party is called
 
-```py
+```renpy
 label my_chat:
 ```
 
 then the party will be found at
 
-```py
+```renpy
 label my_chat_party:
 ```
 
@@ -20,7 +20,7 @@ Before the party, the player will automatically be shown which guests are attend
 
 Note that if you want to do any final "checks" before starting the party, you should put them at the beginning of the `_party` label. For example, you can check how many guests the player has successfully invited:
 
-```py
+```renpy
 label my_chat_party:
     if attending_guests() >= 10:
         jump my_party_good_end

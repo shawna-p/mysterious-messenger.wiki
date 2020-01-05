@@ -10,6 +10,8 @@ Besides just modifying the code, the program has some extra features built into 
 
 **VN Window Opacity** - Sliding this value to the left makes the text window in Story Mode completely transparent, while sliding it completely to the right will make it completely opaque.
 
+**Background Contrast** - Sliding this value to the right dims the starry night background used for most menu screens. Sliding it completely to the right makes the background completely black.
+
 **Custom UI changes** – If checked, the program will change some of the UI elements in the game to be more consistent with the new turquoise and black colour scheme. It also includes some subtle animation for the choice screens. Does not affect gameplay in any way.
 
 ## VN Skip Settings
@@ -32,6 +34,6 @@ Besides just modifying the code, the program has some extra features built into 
 
 **Heart Icon Notifications** - Turns heart icon animations into small text notifications.
 
-**Dialogue outlines** - Renders an outline on fonts during VN sections.
+**Dialogue outlines** - Renders an outline on fonts during VN sections and phone calls.
 
 * There is also an **Audio Caption** button on the Sound tab in the settings. Checking this will make the program display a notification describing background music and sound effects

@@ -6,7 +6,7 @@ For the purposes of this tutorial, these examples will show how to add a charact
 
 You need to give Bob a ChatCharacter object so he can speak in chatrooms. A definition for Bob may look like the following:
 
-```py
+```renpy
 default b = ChatCharacter(
     name="Bob",
     file_id="b",
@@ -49,7 +49,7 @@ emote_list | A list of all the character's emojis. Currently unused. | False
 
 Finally, below all the ChatCharacter definitions, there is a variable
 
-```py
+```renpy
 default character_list = [ju, z, s, y, ja, v, m, r, ri]
 ```
 
@@ -57,6 +57,6 @@ If you want Bob to show up on the home screen with a clickable profile, or to sh
 
 When all is said and done, you should be able to write dialogue for Bob like any other character in a chatroom, e.g.
 
-```py
+```renpy
 b "How's it going?"
 ```

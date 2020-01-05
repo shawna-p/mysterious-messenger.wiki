@@ -4,13 +4,13 @@
 
 After you've defined your guest as per [[Writing an Email Chain]], in the chatroom or VN section that you'd like to invite the guest in, use the call:
 
-```py
+```renpy
 call invite(your_guest)
 ```
 
 where `your_guest` is the variable that you made when you defined the guest using
 
-```py
+```renpy
 default your_guest = Guest("test", "thumbnail.png", ...)
 ```
 

@@ -16,8 +16,8 @@
    2. [[Inviting a Guest]]
    3. [[How Emails Work]]
 3. **Phone Calls**
-   1. [[Writing Incoming Calls]]
-   2. [[Writing a Phone Call]]
+   1. [[Writing a Phone Call]]
+   2. [[Adding Incoming Calls]]
    3. [[Changing a Character's Voicemail]]
 4. **Text Messages**
    1. [[Regular Text Messages]]
@@ -43,3 +43,12 @@
    3. [[Plot Branches]]
    4. [[Creating the Party]]
    5. [[Ending a Route]]
+   6. [[Customizing the Route Select Screen]]
+   7. [[Unlockable Routes]]
+8. **Miscellaneous**
+   1. [[Pronoun Integration]]
+   2. [[Custom Emojis]]
+   3. [[Spaceship Thoughts]]
+   4. [[Adding new Ringtones]]
+   5. [[Hacked Effects]]
+   6. [[Showing CGs]]

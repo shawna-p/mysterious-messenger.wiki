@@ -6,7 +6,7 @@ When the player has reached the end of the route, there is a special call to sho
 
 If you end the route after a VN, at the end of the VN label, write
 
-```py
+```renpy
 $ ending = 'good'
 jump vn_end_route
 ```
@@ -17,7 +17,7 @@ where `'good'` is one of `'good'`, `'normal'`, or `'bad'`. It will show the corr
 
 At the end of the chatroom label, write
 
-```py
+```renpy
 $ ending = 'bad'
 jump chat_end_route
 ```

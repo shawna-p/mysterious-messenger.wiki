@@ -6,14 +6,14 @@ If there is anything you would like to have occur after a chatroom, or any addit
 
 For example, if your chatroom is called
 
-```py
+```renpy
 label my_chatroom:
 ```
 
 then the "after label" should be called
 
-```py
+```renpy
 label after_my_chatroom:
 ```
 
-This needs to be separate from the main chatroom so the program knows to deliver things like text messages in the event that a chatroom has expired. You can do many things in this label -- the most common use is for [text messages](Regular-Text-Messages.md), though you can also use it to [change a character's voicemail](Changing-a-Character's-Voicemail.md), among other things.
+This needs to be separate from the main chatroom so the program knows to deliver things like text messages in the event that a chatroom has expired. You can do many things in this label -- the most common use is for [text messages](https://github.com/shawna-p/mysterious-messenger/wiki/Regular-Text-Messages), though you can also use it to [change a character's voicemail](https://github.com/shawna-p/mysterious-messenger/wiki/Changing-a-Character%27s-Voicemail), among other things.

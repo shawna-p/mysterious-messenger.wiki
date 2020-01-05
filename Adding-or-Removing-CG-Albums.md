@@ -6,21 +6,21 @@ For the purposes of this tutorial, these examples will show how to add a charact
 
 To define albums for Bob, add the lines
 
-```py
+```renpy
 default persistent.b_album = []
 ```
 
 under the persistent definitions, and then add
 
-```py
+```renpy
 default b_album = []
 ```
 
-under the regular definitions. The name of this album should be Bob's file_id + "album".
+under the regular definitions. The name of this album should be Bob's file_id + "_album".
 
 Finally, in the definition for `all_albums`, add a line for Bob e.g.
 
-```py
+```renpy
 default all_albums = [  
     (persistent.ju_album, ju_album),
     (persistent.z_album, z_album),
@@ -39,13 +39,13 @@ This will ensure Bob's album stays up-to-date if you add images to it.
 
 Further down in `gallery.rpy` is the screen `photo_album()`. You can see the other characters' albums added here with statements like
 
-```py
+```renpy
 use char_album('cg_label_s', '707', persistent.s_album, 's_album_cover')
 ```
 
 You can add Bob's album in a new hbox beneath these definitions like so
 
-```py
+```renpy
 hbox:
     use char_album('cg_label_u', 'Unknown', 
                     persistent.u_album, 'u_album_cover')

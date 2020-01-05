@@ -11,7 +11,7 @@ A brief overview of the steps required (more detail below): |
 > 4. End the text chain with `call compose_text_end('menu1')` where `'menu1'` is an optional label to jump to to allow the player to reply to the message
 > 5. End the entire `after_` label with the line `return`
 > 6. Create a label for the reply (e.g. `label menu1:`) and begin with `call text_begin(s)` where `s` is the variable for the character sending the message
-> 7. Add a menu and optionally award the player with a heart point
+> 7. Add a menu and optionally award the player a heart point
 > 8. (Optional) Allow the player to reply to the text message again by writing `$ s.text_label = 'menu2'` where `s` is the variable for the character sending the message and `'menu2'` is the name of the menu to jump to to let the player reply to the message. Repeat steps 6-9 for this new label.
 > 9. Finish the reply label with `jump text_end`
 
@@ -19,19 +19,19 @@ A brief overview of the steps required (more detail below): |
 
 To have character text the player after a chatroom, the program looks for a label with a specific naming convention. For example, if your chatroom is called
 
-```py
+```renpy
 label my_chatroom:
 ```
 
 then you need to create a label called
 
-```py
+```renpy
 label after_my_chatroom:
 ```
 
 Next, write
 
-```py
+```renpy
 call compose_text(s)
 ```
 
@@ -39,7 +39,7 @@ where `s` is the variable for the character who is sending the message. You can 
 
 Finally, end the message with
 
-```py
+```renpy
 call compose_text_end('menu1')
 ```
 
@@ -47,7 +47,7 @@ where `'menu1'` is an optional parameter that tells the program to jump to that 
 
 Finally, end the `after_` label with the line
 
-```py
+```renpy
 return
 ```
 
@@ -57,7 +57,7 @@ If you passed `compose_text_end` an argument such as `'menu1'`, then you need to
 
 Create a new label for the reply as you named before.
 
-```py
+```renpy
 label menu1:
     call text_begin(s)
     menu:
@@ -77,7 +77,7 @@ You begin the label with `call text_begin(s)` where `s` is the variable of the c
 
 You can award the player heart points for a text message response the same way you do in chatrooms. For regular text messages, the player can only receive one heart point per message reply; any additional heart point calls will simply overwrite the first one. Awarding heart points looks like this:
 
-```py
+```renpy
 label menu1:
     call text_begin(s)
     menu:
@@ -99,15 +99,15 @@ In the above example, depending on the player's choice, they either receive a he
 
 If you want to allow the player to continue replying to a regular text messages, then before `jump text_end` you must include the line
 
-```py
+```renpy
 $ s.text_label = "menu2"
 ```
 
 where `s` is the variable of the character in the conversation and `"menu2"` is the label to jump to for the player to continue replying. You could also include this line nested under a specific menu option in case you only want the player to be able to continue replying if they pick a certain response.
 
-A text conversation with two replies might look like the following:
+A text message conversation with two replies might look like the following:
 
-```py
+```renpy
 label after_my_chatroom:
     ## Text message to ja
     call compose_text(ja)

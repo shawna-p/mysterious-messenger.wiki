@@ -6,19 +6,19 @@ In this program, you can switch between two different play styles: real-time, an
 
 In sequential mode, chatrooms and VN mode sections unlock sequentially. In other words, once you finish a chatroom, the next one will automatically unlock. Chatrooms don't expire unless you back out of them, and you can proceed through chatrooms regardless of what the current time is.
 
-In real-time mode, chatrooms unlock based on the current time. You also have the opton to buy the next 24 hours' worth of chatrooms in advance. If an old chatroom has not been viewed before a new one unlocks it will expire, and you will miss any incoming calls that were triggered to occur after the now-expired chatroom (though you can usually call the characters back).
+In real-time mode, chatrooms unlock based on the current time. You also have the option to buy the next 24 hours' worth of chatrooms in advance. If an old chatroom has not been viewed before a new one unlocks it will expire, and you will miss any incoming calls that were triggered to occur after the now-expired chatroom (though you can usually call the characters back).
 
 Each chatroom you create should have both a "regular" version and an "expired" version. The expired version is the version the player will play through if the chatroom has expired and they have not bought it back. Generally this means the player will not have the opportunity to participate in this chatroom or make choices.
 
 To create the expired chatroom, simply take the name of the regular chatroom and add `_expired`. So, if your chatroom has the label
 
-```py
+```renpy
 label mychat:
 ```
 
 then the expired chatroom should have the label
 
-```py
+```renpy
 label mychat_expired:
 ```
 

@@ -4,7 +4,7 @@
 
 Much like chatrooms, music can be played via
 
-```py
+```renpy
 call play_music(mystic_chat)
 ```
 
@@ -12,7 +12,7 @@ where `mystic_chat` can be replaced by the name of whatever music you want. Ther
 
 To add sound effects, use
 
-```py
+```renpy
 call play_sfx(door_knock_sfx)
 ```
 
