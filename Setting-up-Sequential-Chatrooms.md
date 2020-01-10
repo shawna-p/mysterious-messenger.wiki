@@ -165,3 +165,55 @@ default new_years_route = Route(
 ```
 
 You can see some additonal definitions at the bottom of [route_setup.rpy](https://github.com/shawna-p/mysterious-messenger/blob/master/game/route_setup.rpy).
+
+## Accessing your Route In-Game
+
+To play your route, you can either customize the route select screen (see [[Customizing the Route Select Screen]]) or change the line `$ new_route_setup(route=tutorial_good_end)` in [tutorial_0_introduction.rpy](https://github.com/shawna-p/mysterious-messenger/blob/master/game/tutorial_day_scripts/tutorial_0_introduction.rpy "tutorial_0_introduction") so that `tutorial_good_end` is replaced by the "default route" of the Route object you defined.
+
+For example, for the "New Year's Route" defined above, you will have a line in your introductory label that has
+
+```renpy
+$ new_route_setup(route=new_years_normal_end)
+```
+
+### Managing Multiple Routes
+
+If you would like to keep the Tutorial Route (or any other routes with different variables) accessible while you test your new route, you will first need to customize the route select screen (see [[Customizing the Route Select Screen]]) to have multiple buttons, one to lead to each route.
+
+For example's sake, the route select screen has buttons to lead to two routes, one called deep_story and one called another_story.
+
+In the introductory label for each story, you may need to re-define the `character_list` and `heart_point_chars` variables so they display the correct characters. An example follows:
+
+```renpy
+label deep_route_start:
+    $ new_route_setup(route=deep_story_end)
+    $ current_chatroom = ChatHistory('Starter Chat', 'deep_story_start', '00:00')
+    $ character_list = [ju, z, s, y, ja, m]
+    $ heart_point_chars = [ju, z, s, y, ja]
+    # Write your introductory chatroom here
+
+# The following label is optional for text messages, voicemail, etc
+label after_deep_story_start:
+    # Optional things here
+    return
+
+label another_story_start:
+    $ new_route_setup(route=another_story_end)
+    $ current_chatroom = ChatHistory('Starter Chat', 'another_story_start', '00:00')
+    $ character_list = [ju, z, s, y, ja, v, r, m]
+    $ heart_point_chars = [ju, z, s, y, ja, v, r]
+    # Write your introductory chatroom here
+
+# The following label is optional for text messages, voicemail, etc
+label after_another_story_start:
+    # Optional things here
+    return
+```
+
+The main difference is that `another_story` includes the characters `r` and `v`, while `deep_route` does not. When the player begins playing the route, explicitly setting `character_list` and `heart_point_chars` ensures the correct profiles are shown on the chat home screen and that the player can see how many heart points they have with the relevant characters.
+
+Similarly, explicitly writing `$ current_chatroom = ChatHistory('Starter Chat', 'deep_story_start', '00:00')` allows you to use the label `after_deep_story_start` to put any text messages, voicemail changes, spaceship thoughts, etc.
+
+## Playing Your Route
+
+To play your new route, re-launch the program and select **Start Over** from the Settings screen, then **Original Story** to test out your new route.
