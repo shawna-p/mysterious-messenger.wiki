@@ -31,6 +31,7 @@
    2. [[Adding Music and SFX]]
    3. [[Positioning Characters]]
    4. [[Changing Outfits and Expressions]]
+   5. [[Including a VN During a Chatroom]]
 6. **Creating New Characters**
    1. [[Adding a New Character to Chatrooms]]
    2. [[Adding a New Character to VNs]]
