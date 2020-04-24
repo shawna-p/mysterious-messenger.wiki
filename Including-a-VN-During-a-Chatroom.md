@@ -29,7 +29,7 @@ label my_chatroom:
 
 Next, wherever you would like to have the VN appear and interrupt the chatroom, write `call vn_during_chat('my_vn_label')` where `'my_vn_label'` is the name of the label you will create for your VN section.
 
-For the VN section, create a label with the name you've given it earlier, e.g.
+For the VN section, create a label with the name you gave it earlier, e.g.
 
 ```renpy
 label my_vn_label:
@@ -40,7 +40,7 @@ In this label, you must write the VN section. It is written the same way as a re
 ```renpy
 label my_vn_label:
     scene bg rika_apartment
-    # This line is optional; if you want the music to continue from the
+    # This next line is optional; if you want the music to continue from the
     # chatroom you can leave it out, or use `stop music`
     call play_music(lonesome_practicalism)
     show jaehee glasses happy
