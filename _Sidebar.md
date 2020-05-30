@@ -3,6 +3,7 @@
 * [Introduction](Home)
 * [[Credits and Acknowledgements]]
 * [[Useful Built-in Features]]
+* [[Beginner's Guide]]
 
 1. **Chatrooms**
    1. [[Creating a Chatroom]]
