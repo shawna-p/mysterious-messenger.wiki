@@ -60,4 +60,4 @@ If possible, expressions should be separate from the character's body, and acces
 
 ### "Story Mode" Images
 
-If you would also like to define a "Story Mode" image for your new character (aka the iamge that shows up beneath a chatroom to let you enter story mode/VN mode), see [[Setting up Sequential Chatrooms]].
+If you would also like to define a "Story Mode" image for your new character (aka the image that shows up beneath a chatroom to let you enter story mode/VN mode), see [[Setting up Sequential Chatrooms]].

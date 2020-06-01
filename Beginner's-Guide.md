@@ -54,7 +54,7 @@ default my_route_good_end = ["Good End",
     RouteDay('Final')]
 ```
 
-This defines a variable which is going to contain the information the program needs to understand how to display the route to the player. In the history screen, this will show up under the title "Good End". You'll learn how to define more endings, such as "Bad Ends" or "Normal Ends", later.
+This defines a variable which is going to contain the information the program needs to understand how to display the route to the player. In the history screen, this will show up under the title "Good End". This guide only covers how to add one ending, but if you want to learn more you can refer to the [[Setting up Sequential Chatrooms]] page.
 
 ### Ensuring the route shows up in History
 
