@@ -137,13 +137,13 @@ s "The timer will be faster or slower depending on what your chatroom speed is"
 
 ## Pausing for an answer
 
-If you would like to have the conversation pause for a moment to allow the player to interrupt, but continue on if they say nothing, there is a special function you can use in combination with the `pause` command. For example, a chat like the following:
+If you would like to have the conversation pause for a moment to allow the player to interrupt, but continue on if they say nothing, there is a special function you can use in combination with a `timed_pause` call. For example, a chat like the following:
 
 ```renpy
 u "Have you heard of it?"
 
 call continue_answer("other_storytelling_menu1", 5)
-pause timed_answer_modifier(5)
+call timed_pause(5)
 
 if timed_choose:
     menu other_storytelling_menu1:
@@ -163,7 +163,7 @@ If the player chooses to answer, the chat will continue on with their response l
 
 In order to wait for a response using a timed menu, you need to use `call continue_answer("menu1", 5)` where `"menu1"` is the name of the menu to jump to if the player presses the Answer button and `5` is the number of seconds to wait for a response for a player on chatroom speed 5.
 
-Below the call you need to write `pause timed_answer_modifier(5)` where `5` is the  number of seconds to wait for a response. Typically this would be the same as the number in the previous call; however, you can combine this with additional chat messages for a more dynamic experience as well. The function `timed_answer_modifier(count_time)` will return a number that takes into account the speed the player has the chatroom set at so players with the chatroom speed set very high or very low will see the same number of messages, and the chat will pause for the same relative time. Otherwise, if you wrote `pause 5`, for example, a player with the chatroom speed set to 9 would see the timed answer timer finish counting down in less than 5 seconds, but the chat won't move on until the 5 seconds are up.
+Below the call you need to write `call timed_pause(5)` where `5` is the  number of seconds to wait for a response. Typically this would be the same as the number in the previous call; however, you can combine this with additional chat messages for a more dynamic experience as well. This label pause for a length of time that takes into account the speed the player has the chatroom set at so players with the chatroom speed set very high or very low will see the same number of messages, and the chat will pause for the same relative time. Otherwise, if you wrote `pause 5`, for example, a player with the chatroom speed set to 9 would see the timed answer timer finish counting down in less than 5 seconds, but the chat won't move on until the 5 seconds are up.
 
 The line `if timed_choose:` is necessary here as well so that players who don't press the answer option won't see the menu. Be sure to indent your menu underneath it and give it the same name as you passed to `continue_answer`.
 
