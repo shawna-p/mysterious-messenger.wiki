@@ -44,7 +44,7 @@ jump chat_end
 
 to finish off the label.
 
-If you want to have characters [send text messages](https://github.com/shawna-p/mysterious-messenger/wiki/Regular-Text-Messages) after the introductory chat, or you'd like to [make phone calls available or trigger an incoming call](https://github.com/shawna-p/mysterious-messenger/wiki/Writing-a Phone-Call) after this chatroom, it's taken care of the same way as usual, except the label you use is called `starter_chat` __not__ `start`. So incoming calls should look like
+If you want to have characters [send text messages](https://github.com/shawna-p/mysterious-messenger/wiki/Regular-Text-Messages) after the introductory chat, or you'd like to [make phone calls available or trigger an incoming call](https://github.com/shawna-p/mysterious-messenger/wiki/Writing-a-Phone-Call) after this chatroom, it's taken care of the same way as usual, except the label you use is called `starter_chat` __not__ `start`. So incoming calls should look like
 
 ```renpy
 label starter_chat_incoming_ja:
@@ -58,6 +58,37 @@ label after_starter_chat:
 
 label. Note that the introductory chatroom does not support a separate VN mode (Story Mode) section after the introductory chatroom. You can, however, include calls to VN sections in the starting label itself.
 
-> You must always end the introductory chatroom with `jump chat_end` OR, if you want to customize the introduction more, ensure the end of your introduction sets the variables `starter_story = False`, `persistent.on_route = True`, and then you must call or jump to some form of the label `press_save_and_exit`. You can set `vn_choice = True` if you don't want the chatroom Save&Exit sign at the bottom of the screen.
+## Introductory Chatrooms and Multiple Routes
 
-Including VN sections in the introductory chat has not currently been tested, so if you want to include them it may require more knowledge of the program's structure than usual.
+Note that if you have multiple routes you want to have post-chatroom features in, **you must include an additional chatroom_label argument** in your `new_route_setup` call. That may look like the following:
+
+```renpy
+label prologue():
+    $ new_route_setup(route=my_new_route, chatroom_label="prologue", participants=[ja])
+    $ character_list = [ju, z, s, y, ja, m]
+    $ heart_point_chars = [ju, z, s, y, ja]
+```
+
+This sets up an introductory chatroom for a route in which the characters involved are ju, z, s, y, ja (and the player, m); this is set up with the line `$ character_list = [ju, z, s, y, ja, m]`. The characters who will display on the Profile screen with how many hearts the player has collected are ju, z, s, y, ja -- this is set up via `$ heart_point_chars = [ju, z, s, y, ja]`.
+
+Furthermore, any post-introductory chatroom text messages etc can be written in the label `after_prologue` because the argument `chatroom_label="prologue"` tells the program this chatroom's label is called "prologue", so it will search for a post-chatroom label at `after_prologue`, or for phone calls that use labels such as `prologue_outgoing_ja`.
+
+Finally, the inclusion of `participants=[ja]` as an argument tells the program that the character `ja` should start in the chatroom (i.e. you don't need to write `call enter(ja)` because `ja` is already in the chatroom when it begins). You can leave this argument out, or it can be a list of ChatCharacter objects for the characters you want to start in the chatroom.
+
+## Ending an Introduction
+
+You must always end the introductory chatroom with `jump chat_end` OR, if you want to customize the introduction more, ensure the end of your introduction sets the variables `starter_story = False`, `persistent.on_route = True`, and then you must call or jump to some form of the label `press_save_and_exit`. You can set `vn_choice = True` if you don't want the chatroom Save&Exit sign at the bottom of the screen.
+
+For more information on including VN sections during the introductory chatroom, look at [[Including a VN During a Chatroom]].
+
+Alternatively, if you do not want any kind of introductory chatroom/phone call/VN mode, you can simply use your introductory label to set up the correct variables and then take the player to the home screen like so:
+
+```renpy
+label prologue():
+    $ new_route_setup(route=my_new_route, chatroom_label="prologue", participants=[ja])
+    $ character_list = [ju, z, s, y, ja, m]
+    $ heart_point_chars = [ju, z, s, y, ja]
+    jump skip_intro_setup
+```
+
+When the player starts a new game, they will be taken immediately to the hub screen without seeing any kind of introductory chatroom/phone call/VN.
