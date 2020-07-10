@@ -6,7 +6,7 @@ A brief overview of the steps required (more detail below): |
 > 1. Define a list of `RouteDay` objects. The first item in the list should be the name of the ending e.g. `"Good End"`
 > 2. The first field of a `RouteDay` object is the name of the day (e.g. "1st"), and then the second is a list of `ChatHistory` objects. Fill these out with the information for each chatroom
 > 3. Create a `Route` object and fill out its `default_branch` and optionally `branch_list` and `route_history_title` fields.
-> 4. Either customize the route select screen, or in [tutorial_0_introduction.rpy](https://github.com/shawna-p/mysterious-messenger/blob/master/game/tutorial_day_scripts/tutorial_0_introduction.rpy "tutorial_0_introduction"), change the line `$ new_route_setup(route=tutorial_good_end)` so that `tutorial_good_end` is replaced by the "default route" of the Route object you defined
+> 4. Either customize the route select screen, or in [tutorial_0_introduction.rpy](https://github.com/shawna-p/mysterious-messenger/blob/master/game/tutorial_day_scripts/tutorial_0_introduction.rpy "tutorial_0_introduction"), change the line `$ new_route_setup(route=tutorial_route)` so that `tutorial_route` is replaced by the variable for the Route object you defined
 > 5. Select **Start Over** from the Settings screen to test out your new route
 
 To set up a route, you need to first define a list of `RouteDay` objects. Each `RouteDay` object contains the information the program needs for one in-game Day. Go to [route_setup.rpy](https://github.com/shawna-p/mysterious-messenger/blob/master/game/route_setup.rpy) to see an example definition called `tutorial_good_end`.
@@ -168,12 +168,12 @@ You can see some additonal definitions at the bottom of [route_setup.rpy](https:
 
 ## Accessing your Route In-Game
 
-To play your route, you can either customize the route select screen (see [[Customizing the Route Select Screen]]) or change the line `$ new_route_setup(route=tutorial_good_end)` in [tutorial_0_introduction.rpy](https://github.com/shawna-p/mysterious-messenger/blob/master/game/tutorial_day_scripts/tutorial_0_introduction.rpy "tutorial_0_introduction") so that `tutorial_good_end` is replaced by the "default route" of the Route object you defined.
+To play your route, you can either customize the route select screen (see [[Customizing the Route Select Screen]]) or change the line `$ new_route_setup(route=tutorial_route)` in [tutorial_0_introduction.rpy](https://github.com/shawna-p/mysterious-messenger/blob/master/game/tutorial_day_scripts/tutorial_0_introduction.rpy "tutorial_0_introduction") so that `tutorial_good_end` is replaced by the "default route" of the Route object you defined.
 
 For example, for the "New Year's Route" defined above, you will have a line in your introductory label that has
 
 ```renpy
-$ new_route_setup(route=new_years_normal_end)
+$ new_route_setup(route=new_years_route)
 ```
 
 ### Managing Multiple Routes

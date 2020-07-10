@@ -8,7 +8,7 @@ $ hacked_effect = True
 
 in an `after_` label, for example, will activate it. Similarly, `$ hacked_effect = False` will get rid of these effects.
 
-While you are testing a route, there is also an option to toggle the `hacked_effect` on/off in the Developer settings from the chat hub screen.
+While you are testing a route, there is also an option to toggle the `hacked_effect` on/off in the **Developer** settings from the chat hub screen.
 
 **Note:** Many players may find the hacked effects distracting or irritating, so they should be used sparingly. There are also options in the Settings screen to turn off these effects, so know that not every player will be able to see or appreciate these effects.
 

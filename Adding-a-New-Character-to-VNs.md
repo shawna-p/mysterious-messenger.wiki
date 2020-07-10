@@ -24,11 +24,11 @@ image | This is the tag Ren'Py will apply to images if you want to include attri
 window_background | The image used for the background of this character's dialogue. The part that you will change is the string `"VN Mode/Chat Bubbles/vnmode_9.png"`. The rest of that statement tells Ren'Py to make this background more or less transparent based on the value of `persistent.vn_window.alpha`. This allows players some degree of control over the window opacity. | Transform("VN Mode/Chat Bubbles/vnmode_9.png", alpha=persistent.vn_window_alpha) |
 voice_tag | The voice tag associated with this character. Allows players to switch voice acting for this character on and off. This should be Bob's file_id + "_voice" | "b_voice" |
 
-Optionally, you can also include the argument `who_color`. This changes the colour of the character's name above their dialogue when they speak.
+Optionally, you can also include the argument `who_color`. This changes the colour of the character's name displayed above their dialogue when they speak in VN mode.
 
 Field | Description | Example |
 ------|-------------|---------|
-who_color | Changes the colour of the character's name when they speak | "#fff5ca" |
+who_color | Changes the colour of the character's name in the VN dialogue box. | "#fff5ca" |
 
 ## Note on Voiced Characters
 
@@ -43,9 +43,7 @@ vbox:
     for c in all_characters:
         # Unknown and Saeran are lumped into Ray's
         # voice button and MC doesn't speak
-        if c in [u, sa, m]:
-            pass
-        else:
+        if c not in [u, sa, m]:
             use voice_buttons(c)
     use voice_buttons("Other", 'other')
 ```

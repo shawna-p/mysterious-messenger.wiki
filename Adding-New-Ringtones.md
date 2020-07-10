@@ -11,7 +11,7 @@ default text_tone_dict = {
 }
 ```
 
-Next, you need to add your ringtone to the `text_tone_list`. You can either add on to an existing list entry to add more text tones in the same category, or you can create a new category like so:
+Next, you need to add your tone to the `text_tone_list`. You can either add on to an existing list entry to add more text tones in the same category, or you can create a new category like so:
 
 ```renpy
 default text_tone_list = [ 

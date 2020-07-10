@@ -11,7 +11,7 @@ $ ending = 'good'
 jump vn_end_route
 ```
 
-where `'good'` is one of `'good'`, `'normal'`, or `'bad'`. It will show the correct ending before returning to the main menu.
+where `'good'` is one of `'good'`, `'normal'`, or `'bad'`. It will show the correct ending screen before returning to the main menu.
 
 ## Ending a Route after a Chatroom
 
@@ -21,4 +21,5 @@ At the end of the chatroom label, write
 $ ending = 'bad'
 jump chat_end_route
 ```
+
 where `'good'` is one of `'good'`, `'normal'`, or `'bad'`. It will show the correct ending before returning to the main menu.

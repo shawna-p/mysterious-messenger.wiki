@@ -117,3 +117,5 @@ call exit(u)
 call vn_during_chat("my_last_vn_label", end_after_vn=True)
 jump vn_end
 ```
+
+If you are ending on a VN, use `jump vn_end` after the call to `vn_during_chat` instead of `jump chat_end`.

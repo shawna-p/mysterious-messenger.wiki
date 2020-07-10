@@ -13,7 +13,7 @@ SpaceThought |
 To change the spaceship thoughts, in the `after_` label of the chatroom after which you want the spaceship thoughts to change, add the line
 
 ```renpy
-$ space_thoughts.new_choices ( [
+$ space_thoughts.new_choices([
     SpaceThought(ja, "New thought here.")
 ])
 ```

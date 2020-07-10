@@ -42,7 +42,7 @@ Luckily, after you've shown a character on-screen the first time, Ren'Py will re
 show v front mint_eye worried hood_up at vn_right with easeinright
 v "Some sample dialogue."
 show v thinking
-v "More dialogue
+v "More dialogue."
 ```
 
 The second `show` statement remembers the attributes `v` was shown with previously, namely `front mint_eye hood_up` since the `thinking` expression replaces the `worried` expression. So he will still be shown in his front position with the mint_eye cloak and his hood_up, just with the `thinking` expression.
@@ -59,6 +59,8 @@ s normal "Now in the normal outfit, and still worried and in the front position.
 ```
 
 Note that you can only change expressions this way after the character has already been shown on-screen.
+
+For more on Image Attributes, see the [Ren'Py documentation pages on Dialogue and Narration](https://www.renpy.org/doc/html/dialogue.html?highlight=attribute#say-with-image-attributes "Ren'Py Dialogue and Narration documentation").
 
 ## Hiding Characters
 

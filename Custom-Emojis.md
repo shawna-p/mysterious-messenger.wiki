@@ -31,6 +31,6 @@ Then, to show your emoji in the chatroom or in text messages, you just need to t
 ja "{image=jaehee_angry}" (img=True)
 ```
 
-and it will display the emoji accompanied by the right voice clip. Note that if you use `Script Generator.xlsx` to write chatroom dialgoue, it will usually check off the "image" column automatically for you if it detects `{image` in the Dialogue column. However, if the emoji is displaying oddly in-game, you may want to ensure that `(img=True)` accompanies the line in your script.
+and it will display the emoji accompanied by the right voice clip. Note that if you use `Script Generator.xlsx` to write chatroom dialogue, it will usually check off the "image" column automatically for you if it detects `{image` in the Dialogue column. However, if the emoji is displaying oddly in-game, you may want to ensure that `(img=True)` accompanies the line in your script.
 
 You may also notice that there are a few variables defined under `emoji_lookup` such as `jaehee_emotes`; these are used in the chatroom generator, which is not yet fully implemented. You can ignore these variables for now.
