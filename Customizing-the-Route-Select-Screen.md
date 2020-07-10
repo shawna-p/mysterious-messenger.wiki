@@ -63,7 +63,7 @@ style route_select_button:
 
 You can, of course, change the button backgrounds, text, spacing, and other styles. This will create a very simple route select screen with two buttons tacked on top of each other -- one for Casual Route, and one for Deep Route. For more information on customizing screens, you can read the [Ren'Py documentation on Screen Language](https://www.renpy.org/doc/html/screens.html?).
 
-Since you have two separate routes, casual and deep, you will need to have two separate lists of `RouteDay` objects and a `Route` object defined for them. For more on that, see [[Setting up Sequential Chatrooms]]. In this example, the main path for "casual route" is defined in the variable `casual_route` and the deep route in `deep_route`. Then you would have two labels that look like the following:
+Since you have two separate routes, casual and deep, you will need to have two separate lists of `RouteDay` objects and a `Route` object defined for them. For more on that, see [[Setting up Sequential Chatrooms]]. In this example, the Route object for "casual route" is defined in the variable `casual_route` and deep route in `deep_route`. Then you would have two labels that look like the following:
 
 ```renpy
 label casual_route_start:
@@ -86,14 +86,15 @@ $ current_chatroom = ChatHistory('Starter Chat', 'casual_starter_chat', '00:00')
 
 which tells the program that the `after_` label will be located at `after_casual_starter_chat`.
 
+## Skipping the Introductory Chatroom
+
 If you do not want an introductory chatroom, and would instead like the player to begin in the chat hub where they can begin playing after selecting a chatroom from the day list, you still need to include some code after the label you told the program to start the game at. For example, if you want the casual story route to jump right to the chat hub after selecting "Casual Route" from the route select screen, your label should look like the following:
 
 ```renpy
 label casual_route_start:
     $ new_route_setup(route=casual_route)
-    $ persistent.first_boot = False
-    $ persistent.on_route = True
-    $ next_chatroom()
-    call screen chat_home
-    return
+    $ new_route_setup(route=my_new_route, chatroom_label="prologue", participants=[ja])
+    $ character_list = [ju, z, s, y, ja, m]
+    $ heart_point_chars = [ju, z, s, y, ja]
+    jump skip_intro_setup
 ```

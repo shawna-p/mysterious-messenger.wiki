@@ -7,10 +7,10 @@ When the player starts a new game, you may want to have an "introductory" chatro
 The line
 
 ```renpy
-$ new_route_setup(route=tutorial_good_end)
+$ new_route_setup(route=tutorial_route)
 ```
 
-tells the program to set the player on the previously-defined route `tutorial_good_end`. You should replace this with the name of the route you have defined.
+tells the program to set the player on the previously-defined route `tutorial_route`. You should replace this with the name of the Route you have defined.
 
 Next, you will see the line
 
@@ -80,6 +80,8 @@ Finally, the inclusion of `participants=[ja]` as an argument tells the program t
 You must always end the introductory chatroom with `jump chat_end` OR, if you want to customize the introduction more, ensure the end of your introduction sets the variables `starter_story = False`, `persistent.on_route = True`, and then you must call or jump to some form of the label `press_save_and_exit`. You can set `vn_choice = True` if you don't want the chatroom Save&Exit sign at the bottom of the screen.
 
 For more information on including VN sections during the introductory chatroom, look at [[Including a VN During a Chatroom]].
+
+## Skipping the Introductory Chatroom
 
 Alternatively, if you do not want any kind of introductory chatroom/phone call/VN mode, you can simply use your introductory label to set up the correct variables and then take the player to the home screen like so:
 

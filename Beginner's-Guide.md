@@ -122,7 +122,7 @@ Now you need to create a label that the program will jump to when the player hit
 
 ```renpy
 label my_route_introduction:
-    $ new_route_setup(route=my_route_good_end)
+    $ new_route_setup(route=my_new_route)
     call chat_begin('morning')
     call play_music(mystic_chat)
     call enter(u)
@@ -131,7 +131,7 @@ label my_route_introduction:
     jump chat_end
 ```
 
-This is where the program will go when the player hits the Start button. It tells the program which route to start the player on (in this case, `my_route_good_end` from earlier), and then sets up a chatroom.
+This is where the program will go when the player hits the Start button. It tells the program which route to start the player on (in this case, `my_new_route` from earlier), and then sets up a chatroom.
 
 `call chat_begin('morning')` tells the program to set up the chatroom with the "morning" background. For more information, see [[Creating a Chatroom]].
 
