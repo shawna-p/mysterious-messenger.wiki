@@ -2,7 +2,7 @@
 
 For the purposes of this tutorial, these examples will show how to add a character named Bob to the program.
 
-First, go to [gallery.rpy](https://github.com/shawna-p/mysterious-messenger/blob/master/game/gallery.rpy "gallery.rpy"). Here, you can define two images for Bob's album. The first is the background for the label under the album icon. Under the heading **CGs** you will see several image definitions that look like `cg_label_ja` and `cg_label_common`. If you want a custom label for Bob's album, define an image here e.g.
+First, go to [gallery_album_definitions.rpy](https://github.com/shawna-p/mysterious-messenger/blob/master/game/gallery._album_definitionsrpy "gallery._album_definitionsrpy"). Here, you can define two images for Bob's album. The first is the background for the label under the album icon. Under the heading **Album Cover Images** you will see several image definitions that look like `cg_label_ja` and `cg_label_common`. If you want a custom label for Bob's album, define an image here e.g.
 
 ```renpy
 image cg_label_b = "CGs/label_bg_b.png"
@@ -16,7 +16,7 @@ image b_album_cover = "CGs/b_album_cover.png"
 
 Then under the heading **Album Declarations** you will see a list of definitions that begin with `default persistent.` and a list of identical definitions without the `persistent.` prefix. In order to make the albums expandable, you need to define one of each for a new album.
 
-To define albums for Bob, add the lines
+To define albums for Bob, add the line
 
 ```renpy
 default persistent.b_album = []
@@ -30,46 +30,68 @@ default b_album = []
 
 under the regular definitions. The name of this album should be the ChatCharacters's file_id + "_album", so for Bob it is `b_album`.
 
-Next, in the definition for `all_albums`, add a line for Bob e.g.
+Next, in the definition for `all_albums`, you need to add Bob's file_id e.g.
 
 ```renpy
-default all_albums = [  
-    [persistent.ju_album, ju_album],
-    [persistent.z_album, z_album],
-    [persistent.s_album, s_album],
-    [persistent.y_album, y_album],
-    [persistent.ja_album, ja_album],
-    [persistent.v_album, v_album],
-    [persistent.u_album, u_album],
-    [persistent.r_album, r_album],
-    [persistent.common_album, common_album],
-    [persistent.b_album, b_album]
+default all_albums = [
+    'ju', 'z', 's', 'y', 'ja', 'v', 'u', 'r', 'common', 'b'
 ]
 ```
 
 This will ensure Bob's album stays up-to-date if you add images to it.
 
-Further down in `gallery.rpy` is the screen `photo_album()`. You can see the other characters' albums added here with statements like
+If you've set everything up with the correct names, Bob should now have a working album when you click the Album button from the chat home screen. See [[Showing CGs]] for more information on adding CGs to the album and showing them in-game.
+
+
+## Albums not associated with characters
+
+If you want an album not associated with a character, there are some naming conventions you must follow so the program can find the correct files.
+
+For example, if you want to add a "New Year's" album, you must do the following:
+
+1. Add "new year's" to the `all_albums` definition. Capitalization doesn't matter, but note the use of double quotes (") instead of single so you don't have to escape the apostrophe.
 
 ```renpy
-use char_album('cg_label_s', '707', persistent.s_album, 's_album_cover')
+default all_albums = [
+    'ju', 'z', 's', 'y', 'ja', 'v', 'u', 'r', 'common', "new year's"
+]
 ```
 
-You can add Bob's album in a new hbox beneath these definitions like so
+2. Define your images as mentioned above using a certain naming scheme:
+   1. Spaces will be turned into underscores
+   2. Apostrophes will be removed
+   3. Entire definition is in lowercase
+
+So, your images for the "New Year's" will be found under `new_years` like Bob's was found under `b`:
 
 ```renpy
-hbox:
-    use char_album('cg_label_u', 'Unknown', 
-                    persistent.u_album, 'u_album_cover')
-    use char_album('cg_label_r', 'Ray', 
-                    persistent.r_album, 'r_album_cover')
-    use char_album('cg_label_common', 'Common', 
-                    persistent.common_album, 'common_album_cover')
-hbox:
-    use char_album('cg_label_b', "Bob",
-                    persistent.b_album, 'b_album_cover')
+image cg_label_new_years = "Image for your label.png"
+image new_years_album_cover = "Image for your album cover.png"
+default persistent.new_years_album = []
+default new_years_album = []
 ```
 
-where `cg_label_b` is the album label background defined earlier, `"Bob"` is the name of the album, `persistent.b_album` is his persistent album, and `b_album_cover` is the cover image for Bob's album.
+## Hiding Albums Until Unlocked
 
-Bob should now have a working album when you click the Album button from the chat home screen. See [[Showing CGs]] for more information on adding CGs to the album and showing them in-game.
+In some situations, you may want an album to not show up in the player's photo album until they have unlocked an image contained in it. For example, if you include a New Year's scenario, you may want to put related CGs in a New Year's album, but if the player hasn't unlocked or played through the New Year's scenario, you don't want the New Year's album to show up in their photo album screen.
+
+In this case, you can use the line
+
+```renpy
+$ hide_albums(["new year's"])
+```
+
+to hide this album unless the player has unlocked a photo in it. The best place to put this is just before setting up a new route e.g.
+
+```renpy
+$ hide_albums(["new year's"])
+$ new_route_setup(route=my_new_route)
+```
+
+If the player has already unlocked images in this album, it will continue to be shown. Otherwise, this album will only appear in the player's photo album once they have unlocked an image in it (this is taken care of automatically).
+
+Note that since you are passing a list, you can pass multiple albums to be hidden e.g.
+
+```renpy
+$ hide_albums(["new year's", "christmas", "b"])
+```
