@@ -12,6 +12,22 @@ $ new_route_setup(route=tutorial_route)
 
 tells the program to set the player on the previously-defined route `tutorial_route`. You should replace this with the name of the Route you have defined.
 
+Next there are two definitions, first
+
+```renpy
+$ character_list = [ju, z, s, y, ja, v, m, r, ri]
+```
+
+This is the beginning character list for this particular route. Characters in this list have profiles that appear in the chat hub and in the phone contacts list. You can add or remove characters from this list later during the route.
+
+The next definition is
+
+```renpy
+$ heart_point_chars = [ju, z, s, y, ja, v, r, ri]
+```
+
+This list contains the characters who should have "heart icons" on the Profile page indicating how many hearts the player has earned with this character. You can add or remove characters from this list later during the route.
+
 Next, you will see the line
 
 ```renpy
