@@ -124,7 +124,7 @@ Now you need to create a label that the program will jump to when the player hit
 label my_route_introduction:
     $ new_route_setup(route=my_new_route)
     call chat_begin('morning')
-    call play_music(mystic_chat)
+    play music mystic_chat
     call enter(u)
     u "This is an example chatroom! You can customize it more later."
     call exit(u)
@@ -135,7 +135,7 @@ This is where the program will go when the player hits the Start button. It tell
 
 `call chat_begin('morning')` tells the program to set up the chatroom with the "morning" background. For more information, see [[Creating a Chatroom]].
 
-`call play_music(mystic_chat)` tells the program to play the "mystic_chat" music in the background. This is called a little differently from regular Ren'Py because it supports audio captions. For more information, see [[Adding Music and SFX]].
+`play music mystic_chat` tells the program to play the "mystic_chat" music in the background. The usual Ren'Py method of playing music has been overwritten with this method, which supports audio captions. For more information, see [[Adding Music and SFX]].
 
 `call enter(u)` and `call exit(u)` display messages like "Unknown has entered the chatroom". For more information, see [[Useful Chatroom Functions]].
 
@@ -196,7 +196,7 @@ Now you need to define the body of the chatroom. This chatroom will be fairly ba
 ```renpy
 label day_1_chatroom_1():
     call chat_begin("earlyMorn")
-    call play_music(mystic_chat)
+    play music mystic_chat
     call enter(u)
 
     u "Congratulations! You've created your first chatroom."
@@ -226,7 +226,7 @@ The program automatically looks for this "expired chatroom" using the name of th
 ```renpy
 label day_1_chatroom_1_expired():
     call chat_begin("earlyMorn")
-    call play_music(mystic_chat)
+    play music mystic_chat
     call enter(u)
 
     u "Oh... it appears [name] is not here."

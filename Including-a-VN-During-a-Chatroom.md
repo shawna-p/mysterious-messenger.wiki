@@ -23,7 +23,7 @@ First, you'll start by setting up a chatroom the way you usually would (see [[Cr
 ```renpy
 label my_chatroom:
     call chat_begin("night")
-    call play_music(lonesome_practicalism)
+    play music lonesome_practicalism
     call enter(r)
     r "Some dialogue."
 ```
@@ -43,7 +43,7 @@ label my_vn_label:
     scene bg rika_apartment
     # This next line is optional; if you want the music to continue from the
     # chatroom you can leave it out, or use `stop music`
-    call play_music(lonesome_practicalism)
+    play music lonesome_practicalism
     show jaehee glasses happy
     ja "This is some example dialogue."
 ```

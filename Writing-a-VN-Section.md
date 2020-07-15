@@ -9,7 +9,7 @@ A brief overview of the steps required (more detail below): |
 >    1. (Optional) Indicate a character the VN is associated with by including their file_id as another suffix (e.g. `label my_chatroom_vn_s`)
 >    2. (Optional) Indicate that this chatroom is the party by including the suffix `_party` (e.g. `label my_chatroom_party`)
 > 2. In the VN label, write `call vn_begin`
-> 3. Add music with `call play_music(your_music_var)`
+> 3. Add music with `play music your_music_var`
 > 4. Set up the background with `scene bg your_bg`
 >    1. (Optional) Use transitions like `with fade` e.g. `scene bg your_bg with fade`)
 >    2. (Optional) Write `pause` after your `scene` statement to give the player a moment to look at the background.
