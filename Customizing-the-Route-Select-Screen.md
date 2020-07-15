@@ -4,61 +4,46 @@
 
 When you begin a new game, after pressing "Original Story" you'll be taken to the "Mode Select" screen, where there is a large button that says "Start Game". This screen is defined in [screens_menu.rpy](https://github.com/shawna-p/mysterious-messenger/blob/master/game/screens_menu.rpy) and is called `screen route_select_screen()`.
 
-You can customize this screen however you like after the "setup" lines, which are as follows:
+To use your own route select screen, in the **Developer** settings, check off **Use custom route select screen**. This will cause the program to use the screen defined in [screens_custom_route_select.rpy](https://github.com/shawna-p/mysterious-messenger/blob/master/game/screens_custom_route_select.rpy) instead of `screen route_select_screen`. If you want other players to see this screen from the start, you should also uncomment the line `default persistent.custom_route_select = True` in [screens_custom_route_select.rpy](https://github.com/shawna-p/mysterious-messenger/blob/master/game/screens_custom_route_select.rpy).
+
+Your custom route select screen should look like the following:
 
 ```renpy
-screen route_select_screen():
+default persistent.custom_route_select = True
 
-    tag menu
-
-    use menu_header("Mode Select", Show('main_menu', Dissolve(0.5))):
-        fixed:   
-            xysize (720, 1170)
-            yalign 1.0
-            xalign 0.5
-            # New code after here
+screen custom_route_select_screen():
+    vbox:
+        style 'route_select_vbox'
+        button:
+            style 'route_select_button'
+            action Start()
+            text "Start Game" style 'menu_text_small' align (0.5, 0.5)
 ```
 
-The only element this screen requires is a button that will take the player to the beginning of the game or route. If you are using a common route, it is sufficient to have a button with the action
+Currently this screen is identical to the regular route select screen. The only element this screen requires is a button that will take the player to the beginning of the game or route. If you are using a common route, it is sufficient to have a button with the action
 
 ```renpy
-action Start()
+action Start('common_route_start')
 ```
 
-This will take the player to the `start` label found in [tutorial_0_introduction.rpy](https://github.com/shawna-p/mysterious-messenger/blob/master/game/tutorial_day_scripts/tutorial_0_introduction.rpy "tutorial_0_introduction"). You can also see [[Creating an Opening Chatroom]] for more on creating an introductory chatrooom to the route.
+This will take the player to the `common_route_start` label; this should be a label containing your introductory chatroom. You can see [[Creating an Opening Chatroom]] for more on creating an introductory chatrooom to the route.
 
 ## Providing Multiple Route Options
 
 Otherwise, you must create a button for each route you will allow the player to choose. For example, a screen which allows the player to choose between a "Casual" and a "Deep" route might look like the following:
 
 ```renpy
-screen route_select_screen():
-    tag menu
-    use menu_header("Mode Select", Show('main_menu', Dissolve(0.5))):
-        fixed:   
-            xysize (720, 1170)
-            yalign 1.0
-            xalign 0.5
-            # New code after here
-            vbox:
-                style 'route_select_vbox'
-                button:
-                    style 'route_select_button'
-                    action Start('casual_route_start')
-                    text "Casual Route" style 'menu_text_small' align (0.5, 0.5)
-                button:
-                    style 'route_select_button'
-                    action Start('deep_route_start')
-                    text "Deep Route" style 'menu_text_small' align (0.5, 0.5)
-
-style route_select_vbox:
-    xysize (700, 350)
-    align (0.5, 0.5)
-    spacing 30
-
-style route_select_button:
-    is right_menu_button
-    xysize (700, 120)
+screen custom_route_select_screen():
+    vbox:
+        style 'route_select_vbox'
+        button:
+            style 'route_select_button'
+            action Start('casual_route_start')
+            text "Casual Route" style 'menu_text_small' align (0.5, 0.5)
+        button:
+            style 'route_select_button'
+            action Start('deep_route_start')
+            text "Deep Route" style 'menu_text_small' align (0.5, 0.5)
 ```
 
 You can, of course, change the button backgrounds, text, spacing, and other styles. This will create a very simple route select screen with two buttons tacked on top of each other -- one for Casual Route, and one for Deep Route. For more information on customizing screens, you can read the [Ren'Py documentation on Screen Language](https://www.renpy.org/doc/html/screens.html?).
@@ -78,13 +63,13 @@ label deep_route_start:
     $ new_route_setup(route=deep_route)
 ```
 
-If you also want to include an "after_" label for things such as text messages and character status updates, you can use the line
+If you also want to include an "after_" label for things such as text messages and character status updates, you can add the field `chatroom_label` like so:
 
 ```renpy
-$ current_chatroom = ChatHistory('Starter Chat', 'casual_starter_chat', '00:00'))
+$ new_route_setup(route=deep_route, chatroom_label="deep_starter_chat")
 ```
 
-which tells the program that the `after_` label will be located at `after_casual_starter_chat`.
+which tells the program that the `after_` label will be located at `after_deep_starter_chat`.
 
 ## Skipping the Introductory Chatroom
 
