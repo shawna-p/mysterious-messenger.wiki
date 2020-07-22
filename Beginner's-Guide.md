@@ -74,49 +74,35 @@ This tells the program which endings are associated with this route. `route_hist
 
 ## Accessing the new route
 
-Now you need to tell the program to begin your route when the player hits the "Original Story" button from the main menu. To do this, you need to modify `screens_menu.rpy`, so open that file in your editor. It is located inside the game folder at `mysterious-messenger/game/screens_menu.rpy`.
+Now you need to tell the program to begin your route when the player hits the "Original Story" button from the main menu. To do this, you need to modify `screens_custom_route_select.rpy`, so open that file in your editor. It is located inside the game folder at `mysterious-messenger/game/screens_custom_route_select.rpy`.
 
-Next, scroll down to `screen route_select_screen()`. The code will look like this currently:
+Here, you will see the following code:
 
 ```renpy
-screen route_select_screen():
-    tag menu
-    use menu_header("Mode Select", Show('main_menu', Dissolve(0.5))):
-        fixed:
-            xysize (720, 1170)
-            yalign 1.0
-            xalign 0.5
-            # New code after here
-            vbox:
-                style 'route_select_vbox'
-                button:
-                    style 'route_select_button'
-                    action Start()
-                    text "Start Game" style 'menu_text_small' align (0.5, 0.5)
+screen custom_route_select_screen():
+    vbox:
+        style 'route_select_vbox'
+        button:
+            style 'route_select_button'
+            action Start()
+            text "Start Game" style 'menu_text_small' align (0.5, 0.5)
 ```
 
 You need to modify the second-last line to direct the program to your introductory label. The line `action Start()` should be changed to `action Start("my_route_introduction")` so the whole thing will look like the following:
 
 ```renpy
-screen route_select_screen():
-    tag menu
-    use menu_header("Mode Select", Show('main_menu', Dissolve(0.5))):
-        fixed:
-            xysize (720, 1170)
-            yalign 1.0
-            xalign 0.5
-            # New code after here
-            vbox:
-                style 'route_select_vbox'
-                button:
-                    style 'route_select_button'
-                    action Start("my_route_introduction")
-                    text "Start Game" style 'menu_text_small' align (0.5, 0.5)
+screen custom_route_select_screen():
+    vbox:
+        style 'route_select_vbox'
+        button:
+            style 'route_select_button'
+            action Start("my_route_introduction")
+            text "Start Game" style 'menu_text_small' align (0.5, 0.5)
 ```
 
 ## Creating the Introduction
 
-Now you are going to create a very simple introduction for your route. To keep things organized, you should create a new `.rpy` file like you did last time. Call this one `my_route_intro.rpy`.
+Now you are going to create a very simple introduction for your route. To keep things organized, you should create a new `.rpy` file like you did last time. Make sure this file is also inside your `my_new_route` folder to keep things organized. Call this file `my_route_intro.rpy`.
 
 Now you need to create a label that the program will jump to when the player hits the Start button. Copy and paste the following code into your new file:
 
@@ -201,6 +187,7 @@ label day_1_chatroom_1():
 
     u "Congratulations! You've created your first chatroom."
 
+    call answer
     menu:
         "That's amazing!":
             m "That's amazing!" (pauseVal=0)
@@ -240,7 +227,11 @@ This is the chatroom the player will see if it is expired. It can be as similar 
 
 ## Playing the route
 
-To play your new route, close the program if open and re-launch it. Select "Settings" from the main menu and then navigate to the "Others" tab and select "Start Over". Then press "Original Story" and "Start Game" to play your new route!
+To play your new route, close the program if open and re-launch it. Select "Settings" from the main menu and then navigate to the "Others" tab and select "Start Over".
+
+Next, make sure the program knows to use your new route select screen by pressing the **Developer** button on the main menu and making sure the option **Use custom route select screen** is checked off.
+
+Then press "Original Story" and "Start Game" to play your new route!
 
 ## Next steps
 
