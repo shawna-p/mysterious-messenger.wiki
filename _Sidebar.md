@@ -34,11 +34,13 @@
    4. [[Changing Outfits and Expressions]]
    5. [[Including a VN During a Chatroom]]
 6. **Creating New Characters**
-   1. [[Adding a New Character to Chatrooms]]
-   2. [[Adding a New Character to VNs]]
-   3. [[Adding a New Character to Phone Calls]]
-   4. [[Adding or Removing CG Albums]]
-   5. [[Adding Spaceship Thoughts for a New Character]]
+   1. [[Checklist for a New Character]]
+   2. [[Adding a New Character to Chatrooms]]
+   3. [[Adding a New Character to VNs]]
+   4. [[Adding a New Character to Phone Calls]]
+   5. [[Adding or Removing CG Albums]]
+   6. [[Adding Spaceship Thoughts for a New Character]]
+   7. [[Additional Images and Variables for a New Character]]
 7. **Setting Up a Route**
    1. [[Setting up Sequential Chatrooms]]
    2. [[Post-Chatroom Content]]
