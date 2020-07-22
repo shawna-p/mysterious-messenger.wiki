@@ -1,6 +1,6 @@
-# Adding Spaceship Thoughts for a New Chatroom
+# Adding Spaceship Thoughts for a New Character
 
-First, go to [spaceship_variables.rpy](https://github.com/shawna-p/mysterious-messenger/blob/master/game/spaceship_variables.rpy "spaceship_variables.rpy"). Under the heading **Spaceship thought images** you will see several images defined.
+First, go to [variables_editable.rpy](https://github.com/shawna-p/mysterious-messenger/blob/master/game/variables_editable.rpy "variables_editable.rpy"). Under the heading **SPACESHIP THOUGHT IMAGES** you will see several images defined.
 
 For the purposes of this tutorial, these examples will show how to add a character named Bob to the program.
 
@@ -12,11 +12,13 @@ image b_spacethought = "Menu Screens/Spaceship/b_spacethought.png"
 
 This image should be 651x374 pixels and will be shown behind the thought the character has when the spaceship icon is clicked.
 
-You can then give Bob a `SpaceThought` when updating the `space_thoughts` list, which is found at the top of the file e.g.
+You can then give Bob a `SpaceThought` when updating the `space_thoughts` list e.g.
 
 ```renpy
-default space_thoughts = RandomBag( [
+$ space_thoughts.new_choices([
     SpaceThought(b, "Your thought here."),
     SpaceThought(b, "More thoughts.")
 ])
 ```
+
+See [[Spaceship Thoughts]] for more information on updating spaceship thoughts.
