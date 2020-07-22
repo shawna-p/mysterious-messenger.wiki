@@ -6,10 +6,12 @@ A brief overview of the steps required (more detail below): |
 > 1. Define a list of `RouteDay` objects. The first item in the list should be the name of the ending e.g. `"Good End"`
 > 2. The first field of a `RouteDay` object is the name of the day (e.g. "1st"), and then the second is a list of `ChatHistory` objects. Fill these out with the information for each chatroom
 > 3. Create a `Route` object and fill out its `default_branch` and optionally `branch_list` and `route_history_title` fields.
-> 4. Either customize the route select screen, or in [tutorial_0_introduction.rpy](https://github.com/shawna-p/mysterious-messenger/blob/master/game/tutorial_day_scripts/tutorial_0_introduction.rpy "tutorial_0_introduction"), change the line `$ new_route_setup(route=tutorial_route)` so that `tutorial_route` is replaced by the variable for the Route object you defined
-> 5. Select **Start Over** from the Settings screen to test out your new route
+> 4. In the **Developer Settings**, check **Use custom route select screen**.
+> 5. In [screens_custom_route_select.rpy](https://github.com/shawna-p/mysterious-messenger/blob/master/game/screens_custom_route_select.rpy "screens_custom_route_select") modify `action Start()` so to `action Start("your_intro_label")` where `your_intro_label` is the name of the label where the introduction is.
+>    1. See [[Creating an Opening Chatroom]] for more on creating a route introduction.
+> 6. Select **Start Over** from the Settings screen to test out your new route
 
-To set up a route, you need to first define a list of `RouteDay` objects. Each `RouteDay` object contains the information the program needs for one in-game Day. Go to [route_setup.rpy](https://github.com/shawna-p/mysterious-messenger/blob/master/game/route_setup.rpy) to see an example definition called `tutorial_good_end`.
+To set up a route, you need to first define a list of `RouteDay` objects. You should create a new `.rpy` file for your definitions to keep organized. Each `RouteDay` object contains the information the program needs for one in-game Day. Go to [route_setup.rpy](https://github.com/shawna-p/mysterious-messenger/blob/master/game/route_setup.rpy) to see an example definition called `tutorial_good_end`.
 
 At its most basic level, your definition will look as follows:
 
@@ -34,7 +36,7 @@ Field | Description | Example |
 ------|-------------|---------|
 day | A string containing the name of the day as it should show up in the chatroom timeline (e.g. "1st" appears in-game as "1st Day"). Note that a special icon appears over a day titled "Final". | "1st" |
 archive_list | A list of `ChatHistory` objects; see below | `[ChatHistory("Example Chatroom", "example_chat", "00:01")]` |
-day_icon | The icon to use for this day in the timeline. Defaults to `'day_common2'`. Previously defined images can be found in [variables.rpy](https://github.com/shawna-p/mysterious-messenger/blob/master/game/variables.rpy "variables.rpy") under the heading **Chat Select Screen** -- `"day_common1"` up to `"day_z"` can be used. | "day_s" |
+day_icon | The icon to use for this day in the timeline. Defaults to `'day_common2'`. Previously defined images can be found in [variables_editable.rpy](https://github.com/shawna-p/mysterious-messenger/blob/master/game/variables_editable.rpy "variables_editable.rpy") under the heading **DAY SELECT IMAGES** -- `"day_common1"` up to `"day_z"` can be used. | "day_s" |
 branch_vn | By default, this is False. Otherwise, it should contain a `VNMode` object. If this route is merged onto the main route during a plot branch, the `VNMode` object stored in `branch_vn` will appear after the chatroom immediately before the plot branch. | `VNMode('plot_branch_bre')` |
 
 ## ChatHistory Objects
@@ -55,7 +57,7 @@ trigger_time | The time this chatroom should trigger at. A string. This should b
 participants | Optional. A list of the ChatCharacter objects of the people who should be already present in the chatroom before the player enters. If left blank, no one starts in the chatroom. | [ja, ju] |
 vn_obj | Optional. Allows you to better customize the `VNMode` object associated with this chatroom. If not provided, the program will attempt to find appropriately labelled VN labels and create its own `VNMode` object. | `VNMode("my_vn_label", y)` |
 plot_branch | A `PlotBranch` object. Indicates if this chatroom should have a VN after it. A `PlotBranch` object only takes one argument -- a boolean telling it whether or not there is a VN that should only be shown after the plot branch has been proceeded through. By default, this is False. | PlotBranch(True) |
-save_img | The image that will appear in the save screen on the left when the player saves their game. This is usually an image indicating which route the player is on, if any. Previously defined images can be found in [variables.rpy](https://github.com/shawna-p/mysterious-messenger/blob/master/game/variables.rpy "variables.rpy") under the heading **Save & Load Images**. Note that you do *not* need the prefix "save_", as this is automatically added. It is sufficient to use the character's file_id to get their save image e.g. "seven", "707", and "s" will all get you the same save image, `save_seven`. | "casual" |
+save_img | The image that will appear in the save screen on the left when the player saves their game. This is usually an image indicating which route the player is on, if any. Previously defined images can be found in [variables_editable.rpy](https://github.com/shawna-p/mysterious-messenger/blob/master/game/variables_editable.rpy "variables_editable.rpy") under the heading **SAVE & LOAD IMAGES**. Note that you do *not* need the prefix "save_", as this is automatically added (so, `"casual"` will use the image `save_casual`). It is sufficient to use the character's file_id to get their save image e.g. "seven", "707", and "s" will all get you the same save image, `save_seven`. | "casual" |
 
 If the `ChatHistory` object is not given a `VNMode` object, it will try to find a label with the correct naming scheme instead. However, in the event you want more control over the `vn_obj` field, you can define it yourself.
 
@@ -136,6 +138,44 @@ default bob_good_end = ["Good End",
 
 Note that `[ChatHistory(...)]` is shorthand for a list of many more ChatHistory objects.
 
+## Defining a Branching Path
+
+When defining a branching path for a route, you can begin the `RouteDay` definitions from the day you want to branch onto e.g.
+
+```renpy
+default bob_bad_end_1 = ["Bad End 1",
+    RouteDay('6th',
+        [ChatHistory("Everything is going wrong", 'day_6_chatroom_6b', '19:02', [b]),
+        ChatHistory("The End", 'day_6_chatroom_7b', '21:13')]
+    )
+]
+```
+
+When merging paths, the program will insert these chatrooms at the appropriate time on the `6th` day, as specified.
+
+## Story Mode (VN) Sections and Plot Branches
+
+If you would like to have a VN mode section immediately available after the plot branch is proceeded through, your RouteDay definition will need the `branch_vn` argument. An example of this can be seen in [route_setup.rpy](https://github.com/shawna-p/mysterious-messenger/blob/master/game/route_setup.rpy) in the definition for `tutorial_bre`. This only applies to "branch" definitions; the main path will instead need the argument `plot_branch=PlotBranch(True)` on the appropriate ChatHistory object.
+
+For example, when the player merges on to this branch, the VN found at `label bob_bad_end_vn_1` will be immediately available beneath the chatroom that preceeded the plot branch.
+
+```renpy
+default bob_bad_end_1 = ["Bad End 1",
+    RouteDay('6th',
+        [ChatHistory("Everything is going wrong", 'day_6_chatroom_6b', '19:02', [b]),
+        ChatHistory("The End", 'day_6_chatroom_7b', '21:13')],
+        branch_vn=VNMode("bob_bad_end_vn_1")
+    )
+]
+```
+
+So, the order the player will play through the story is:
+
+1. Proceed through the plot branch (which puts them onto the Bad End 1)
+2. Play the VN section found at `bob_bad_end_vn_1`.
+3. Play the chatroom titled "Everything is going wrong".
+4. Play the chatroom "The End"
+
 ## Displaying a Route in the History Screen
 
 In order for the route to show up in the History screen, you also need to define a `Route` object. Do this after you have set up the variables for all the different endings/branches of the route itself.
@@ -151,7 +191,7 @@ Field | Description | Example |
 default_branch | The "default" path for this route to take. This should be the longest path from start to finish, and may not necessarily be the "good" end. | `bob_good_end` |
 branch_list | A list of all the other paths this route can take. Typically includes all the bad, normal, bad relationship ends, etc. May also be empty, if this route does not branch. | [ bob_bad_end_1, bob_bad_end_2, bob_normal_end ] |
 route_history_title | How this route should show up in the History screen e.g. "Bob Route" or "Common Route". "Route" is automatically appended to this title. | "Bob" |
-has_end_title | True if this route has a "title" at the beginning of its definition e.g. `default bob_good_end = ["Good End", RouteDay('1st', (...)` has the end title "Good End". If this route has no branching paths, there is no need to label the name of the ending, so this field can be False. | True |
+has_end_title | True if this route has a "title" at the beginning of its definition e.g. `default bob_good_end = ["Good End", RouteDay('1st', (...)` has the end title "Good End". By default, if this route has no branching paths this variable will be False, and True if there are branching paths. | True |
 
 Therefore a Route definition for a special New Year's Eve route with endings for each of the characters as well as a normal ending might look like so:
 
@@ -164,30 +204,46 @@ default new_years_route = Route(
 )
 ```
 
-You can see some additonal definitions at the bottom of [route_setup.rpy](https://github.com/shawna-p/mysterious-messenger/blob/master/game/route_setup.rpy).
+You can see some additonal example definitions at the bottom of [route_setup.rpy](https://github.com/shawna-p/mysterious-messenger/blob/master/game/route_setup.rpy).
 
 ## Accessing your Route In-Game
 
-To play your route, you can either customize the route select screen (see [[Customizing the Route Select Screen]]) or change the line `$ new_route_setup(route=tutorial_route)` in [tutorial_0_introduction.rpy](https://github.com/shawna-p/mysterious-messenger/blob/master/game/tutorial_day_scripts/tutorial_0_introduction.rpy "tutorial_0_introduction") so that `tutorial_good_end` is replaced by the "default route" of the Route object you defined.
+To play your route, you need to modify the route select screen. A custom screen is defined for this purpose. 
 
-For example, for the "New Year's Route" defined above, you will have a line in your introductory label that has
+In [screens_custom_route_select.rpy](https://github.com/shawna-p/mysterious-messenger/blob/master/game/screens_custom_route_select.rpy "screens_custom_route_select") modify `action Start()` so to `action Start("your_intro_label")` where `your_intro_label` is the name of the label where the introduction is. See [[Creating an Opening Chatroom]] for more on creating a route introduction.
+
+For example, for the "New Year's Route" defined above, the custom route select screen may look like:
 
 ```renpy
-$ new_route_setup(route=new_years_route)
+screen custom_route_select_screen():
+    vbox:
+        style 'route_select_vbox'
+        button:
+            style 'route_select_button'
+            action Start("new_years_prologue")
+            text "Start Game" style 'menu_text_small' align (0.5, 0.5)
 ```
+
+And then you will have an introductory label like:
+
+```renpy
+label new_years_prologue():
+    $ new_route_setup(route=new_years_route, chatroom_label='new_years_prologue')
+```
+
+which will set up the program with your desired route.
 
 ### Managing Multiple Routes
 
-If you would like to keep the Tutorial Route (or any other routes with different variables) accessible while you test your new route, you will first need to customize the route select screen (see [[Customizing the Route Select Screen]]) to have multiple buttons, one to lead to each route.
+You can also customize the route select screen to have multiple buttons, one for each route.
 
-For example's sake, the route select screen has buttons to lead to two routes, one called deep_story and one called another_story.
+For this example, two buttons will be defined for two routes, one called deep_story and one called another_story.
 
 In the introductory label for each story, you may need to re-define the `character_list` and `heart_point_chars` variables so they display the correct characters. An example follows:
 
 ```renpy
 label deep_route_start:
-    $ new_route_setup(route=deep_story_end)
-    $ current_chatroom = ChatHistory('Starter Chat', 'deep_story_start', '00:00')
+    $ new_route_setup(route=deep_story_end, chatroom_label='deep_story_start', participants=[ja, ju, z, y, s])
     $ character_list = [ju, z, s, y, ja, m]
     $ heart_point_chars = [ju, z, s, y, ja]
     # Write your introductory chatroom here
@@ -198,8 +254,7 @@ label after_deep_story_start:
     return
 
 label another_story_start:
-    $ new_route_setup(route=another_story_end)
-    $ current_chatroom = ChatHistory('Starter Chat', 'another_story_start', '00:00')
+    $ new_route_setup(route=another_story_end, chatroom_label='another_story_start', participants=[ja, ju, z, y, s, v])
     $ character_list = [ju, z, s, y, ja, v, r, m]
     $ heart_point_chars = [ju, z, s, y, ja, v, r]
     # Write your introductory chatroom here
@@ -212,7 +267,7 @@ label after_another_story_start:
 
 The main difference is that `another_story` includes the characters `r` and `v`, while `deep_route` does not. When the player begins playing the route, explicitly setting `character_list` and `heart_point_chars` ensures the correct profiles are shown on the chat home screen and that the player can see how many heart points they have with the relevant characters.
 
-Similarly, explicitly writing `$ current_chatroom = ChatHistory('Starter Chat', 'deep_story_start', '00:00')` allows you to use the label `after_deep_story_start` to put any text messages, voicemail changes, spaceship thoughts, etc.
+Similarly, writing `chatroom_label='deep_story_start'` as an argument to `new_route_setup` allows you to use the label `after_deep_story_start` to put any text messages, voicemail changes, spaceship thoughts, etc.
 
 ## Playing Your Route
 
