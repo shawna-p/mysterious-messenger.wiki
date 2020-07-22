@@ -27,3 +27,15 @@ So long as you have passed your definition of `default b = ChatCharacter(...)` t
 ```renpy
 b "How are you, [name]?"
 ```
+
+## Adding a phone call contact image
+
+If Bob is a part of the variable `character_list`, he will show up in the Contacts tab of the phone app. In order for Bob to show up properly, you need to define an image that is Bob's file_id + `_contact`.
+
+In [variables_editable.rpy](https://github.com/shawna-p/mysterious-messenger/blob/master/game/variables_editable.rpy "variables_editable.rpy") under the heading **PHONE CONTACT IMAGES**, several images are already defined. You can add Bob's image to the end of this list like:
+
+```renpy
+image b_contact = "Phone Calls/call_contact_bob.png"
+```
+
+This image should be 188x188 pixels and is typically round. Once defined, the program will be able to find and use this image for Bob's contact info on the Contacts screen.
