@@ -32,20 +32,10 @@ who_color | Changes the colour of the character's name in the VN dialogue box. |
 
 ## Note on Voiced Characters
 
-If you don't want to include a `voice_tag` for Bob, you will also need to modify a line in [screens_settings.rpy](https://github.com/shawna-p/mysterious-messenger/blob/master/game/screens_settings.rpy "screens_settings.rpy") under the screen `preferences()`. Partway down there is a `frame` containing the toggles for all voiced characters. In particular:
+If you don't want to include a `voice_tag` for Bob (so, any voiced lines for Bob fall under the voice tag "other_voice"), you will also need to modify a variable in [character_definitions.rpy](https://github.com/shawna-p/mysterious-messenger/blob/master/game/character_definitions.rpy "character_definitions.rpy") to include Bob's ChatCharacter object.
 
 ```renpy
-vbox:
-    box_wrap True
-    box_wrap_spacing 10
-    spacing 20
-    yalign 0.5
-    for c in all_characters:
-        # Unknown and Saeran are lumped into Ray's
-        # voice button and MC doesn't speak
-        if c not in [u, sa, m]:
-            use voice_buttons(c)
-    use voice_buttons("Other", 'other')
+default novoice_chars = [u, sa, m]
 ```
 
 If you don't want Bob to have a voice button, you need to add him to the list which currently contains `[u, sa, m]` to read `[u, sa, m, b]`.
@@ -58,4 +48,4 @@ If possible, expressions should be separate from the character's body, and acces
 
 ### "Story Mode" Images
 
-If you would also like to define a "Story Mode" image for your new character (aka the image that shows up beneath a chatroom to let you enter story mode/VN mode), see [[Setting up Sequential Chatrooms]].
+If you would also like to define a "Story Mode" image for your new character (aka the image that shows up beneath a chatroom to let you enter story mode/VN mode), see [[Story Mode/VN Images | Additional-Images-and-Variables-for-a-New-Character#story-modevn-images]].
