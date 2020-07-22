@@ -49,7 +49,7 @@ The second `show` statement remembers the attributes `v` was shown with previous
 
 ## Attribute Shorthand
 
-There is also another way of simplifying showing characters even further -- since characters are defined with an "image" tag in mind, after showing them on screen the first time you can change tags directly during dialogue like so:
+There is also another way of simplifying showing characters even further -- since characters are defined with an "image" tag, after showing them on screen the first time you can change tags directly during dialogue like so:
 
 ```renpy
 show seven front happy party
