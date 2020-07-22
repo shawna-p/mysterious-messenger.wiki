@@ -1,6 +1,6 @@
 # Unlockable Routes
 
-If you want to keep certain features "locked" until the player has fulfilled a condition of your choosing (e.g. preventing the player from going through Character B's route until after they have gone through Character A's route), you need to set up your own persistent variables to keep track of whether the player has fulfilled your desired condition or not. You can define these variables anywhere you like, though [variables.rpy](https://github.com/shawna-p/mysterious-messenger/blob/master/game/variables.rpy) is a good place if you're unsure.
+If you want to keep certain features "locked" until the player has fulfilled a condition of your choosing (e.g. preventing the player from going through Character B's route until after they have gone through Character A's route), you need to set up your own persistent variables to keep track of whether the player has fulfilled your desired condition or not. You can define these variables anywhere you like, though [variables_editable.rpy](https://github.com/shawna-p/mysterious-messenger/blob/master/game/variables_editable.rpy) is a good place if you're unsure.
 
 For this example, the program will check whether or not the player has successfully gotten the Good End in Tutorial day. First, define the variable:
 
@@ -31,26 +31,27 @@ Note that if you don't need the program to remember a variable across playthroug
 
 ## Customizing a screen based on variables
 
-If you only want to allow the player to access a route after a certain condition is fulfilled, you will need to add some extra code to the route select screen in [screens_menu.rpy](https://github.com/shawna-p/mysterious-messenger/blob/master/game/screens_menu.rpy). This example will assume you've defined that screen as seen in [[Customizing the Route Select Screen]].
+If you only want to allow the player to access a route after a certain condition is fulfilled, you will need to add some extra code to the route select screen in [screens_custom_route_select.rpy](https://github.com/shawna-p/mysterious-messenger/blob/master/game/screens_custom_route_select.rpy). This example will assume you've defined that screen as seen in [[Customizing the Route Select Screen]].
 
 In this example, Deep Route will be shown as "locked" until after the player has completed the Good End of Tutorial Day. Everything in `route_select_screen` will remain as shown in [[Customizing the Route Select Screen]] except for the Deep Route button:
 
 ```renpy
-vbox:
-    style 'route_select_vbox'
-    button:
-        style 'route_select_button'
-        action Start('casual_route_start')
-        text "Casual Route" style 'menu_text_small' align (0.5, 0.5)
-    button:
-        style 'route_select_button'
-        if persistent.tutorial_good_end_complete:
-            add 'plot_lock' align (0.7, 0.5)
-            action Show("confirm", message="This route is locked until you've completed the Tutorial Good End.", yes_action=Hide('confirm'))
-            hover_foreground None
-        else:
-            action Start('deep_route_start')
-        text "Deep Route" style 'menu_text_small' align (0.5, 0.5)
+screen custom_route_select_screen():
+    vbox:
+        style 'route_select_vbox'
+        button:
+            style 'route_select_button'
+            action Start('casual_route_start')
+            text "Casual Route" style 'menu_text_small' align (0.5, 0.5)
+        button:
+            style 'route_select_button'
+            if persistent.tutorial_good_end_complete:
+                add 'plot_lock' align (0.7, 0.5)
+                action Show("confirm", message="This route is locked until you've completed the Tutorial Good End.", yes_action=Hide('confirm'))
+                hover_foreground None
+            else:
+                action Start('deep_route_start')
+            text "Deep Route" style 'menu_text_small' align (0.5, 0.5)
 ```
 
 This will show a "lock" icon next to the button for Deep Route if `persistent.tutorial_good_end_complete` is `False`. If the player clicks on Deep Route without having seen the Tutorial Good End, they will get a confirmation screen telling them that Deep Route is locked until they have completed the Tutorial Good End.
