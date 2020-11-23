@@ -43,7 +43,7 @@ default bob_bad_end_1 = ["Bad Story End 1",
 
 In [route_setup.rpy](https://github.com/shawna-p/mysterious-messenger/blob/master/game/route_setup.rpy) you can see an example of this in the definition for `tutorial_bre`.
 
-## Determing Which Route to Branch To
+## Determining Which Route to Branch To
 
 You need a way of telling the program which branching path to put the player on once they decide to go through the plot branch. You will tell the program what to do in the a label with the suffix `'_branch'`. So, if your chatroom is called
 
