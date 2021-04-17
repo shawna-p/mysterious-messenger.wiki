@@ -1,6 +1,7 @@
 # **Table of Contents**
 
 * [Introduction](Home)
+* [[Changelog]]
 * [[Credits and Acknowledgements]]
 * [[Useful Built-in Features]]
 * [[Beginner's Guide]]
