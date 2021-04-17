@@ -1,3 +1,9 @@
+# Notice
+
+**These pages are out of date!** The most recent version of the documentation can be found here: https://mysterious-messenger.readthedocs.io/en/stable/
+
+This page is retained so that it can still be linked to.
+
 # Useful Built-in Features
 
 Besides just modifying the code, the program has some extra features built into the Settings screen specific to this program. Many are useful when creating new content.

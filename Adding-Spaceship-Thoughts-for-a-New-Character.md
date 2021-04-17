@@ -1,3 +1,9 @@
+# Notice
+
+**These pages are out of date!** The most recent version of the documentation can be found here: https://mysterious-messenger.readthedocs.io/en/stable/
+
+This page is retained so that it can still be linked to.
+
 # Adding Spaceship Thoughts for a New Character
 
 First, go to [variables_editable.rpy](https://github.com/shawna-p/mysterious-messenger/blob/master/game/variables_editable.rpy "variables_editable.rpy"). Under the heading **SPACESHIP THOUGHT IMAGES** you will see several images defined.

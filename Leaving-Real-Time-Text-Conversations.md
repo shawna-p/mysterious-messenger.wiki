@@ -1,3 +1,9 @@
+# Notice
+
+**These pages are out of date!** The most recent version of the documentation can be found here: https://mysterious-messenger.readthedocs.io/en/stable/
+
+This page is retained so that it can still be linked to.
+
 # Leaving Real-Time Text Conversations
 
 Unlike regular text messages, real-time text conversations function more like chatrooms. Thus, if the player clicks the "Back" button during a real-time text conversation, they will be asked if they'd like to end the conversation.

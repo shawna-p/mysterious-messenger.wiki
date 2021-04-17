@@ -1,3 +1,9 @@
+# Notice
+
+**These pages are out of date!** The most recent version of the documentation can be found here: https://mysterious-messenger.readthedocs.io/en/stable/
+
+This page is retained so that it can still be linked to.
+
 # Hacked Effects
 
 In your route, you may want to cause the program to appear as though it has been hacked. There are a few features to help you achieve this look. First, there is a variable called `hacked_effect` that, if set to `True`, will cause the chatroom timeline to have additional "broken" backgrounds, and will also show a glitchy screen tear effect every 10 seconds or so. You can set this variable to `True` at any point during your route; simply including the line
@@ -17,7 +23,7 @@ While you are testing a route, there is also an option to toggle the `hacked_eff
 There is a special screen called the `tear` screen which will cause the screen to be split into several smaller pieces that are offset a little from their original position. It's used to create the hacked effect in the chatroom timeline screen, but can also be shown in the middle of any ordinary chatroom/phone call/VN Mode/etc. You can call it like so:
 
 ```renpy
-call tear_screen(number=10, offtimeMult=0.4, ontimeMult=0.4, 
+call tear_screen(number=10, offtimeMult=0.4, ontimeMult=0.4,
     offsetMin=-10, offsetMax=30, w_timer=0.18, p=0.5)
 ```
 
@@ -71,7 +77,7 @@ where `t=0.19` is how long to show the screen for (0.19 seconds) and `p=0.2` is 
 ```renpy
 call hack_rectangle_screen(t=0.2, p=0.01)
 call invert_screen(t=0.19, p=0.01)
-call tear_screen(number=10, offtimeMult=0.4, ontimeMult=0.2, 
+call tear_screen(number=10, offtimeMult=0.4, ontimeMult=0.2,
             offsetMin=-10, offsetMax=30, w_timer=0.18, p=0.01)
 call white_square_screen(t=0.16, p=0.17)
 ```

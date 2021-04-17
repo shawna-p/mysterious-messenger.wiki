@@ -1,3 +1,9 @@
+# Notice
+
+**These pages are out of date!** The most recent version of the documentation can be found here: https://mysterious-messenger.readthedocs.io/en/stable/
+
+This page is retained so that it can still be linked to.
+
 # Additional Images and Variables for a New Character
 
 Besides the images required to set up things like spaceship thoughts ([[Adding Spaceship Thoughts for a New Character]]) and an album ([[Adding or Removing CG Albums]]) for a new character, there are a few more optional images you can add to integrate the character into the game.

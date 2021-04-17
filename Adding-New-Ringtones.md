@@ -1,3 +1,9 @@
+# Notice
+
+**These pages are out of date!** The most recent version of the documentation can be found here: https://mysterious-messenger.readthedocs.io/en/stable/
+
+This page is retained so that it can still be linked to.
+
 # Adding New Ringtones
 
 First, go to [screens_settings.rpy](https://github.com/shawna-p/mysterious-messenger/blob/master/game/screens_settings.rpy "screens_settings.rpy"). There are three dictionaries defined near the beginning of the file, along with three lists, one of each for email, text, and ringtones. As the method is the same for all three, only adding a text tone is described below.
@@ -14,7 +20,7 @@ default text_tone_dict = {
 Next, you need to add your tone to the `text_tone_list`. You can either add on to an existing list entry to add more text tones in the same category, or you can create a new category like so:
 
 ```renpy
-default text_tone_list = [ 
+default text_tone_list = [
     ["Basic", ['Default', '707', 'ZEN']],
     ["Bonus", ['Bonus 707', 'Bonus ZEN']]
 ]

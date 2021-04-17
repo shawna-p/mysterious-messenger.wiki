@@ -1,3 +1,9 @@
+# Notice
+
+**These pages are out of date!** The most recent version of the documentation can be found here: https://mysterious-messenger.readthedocs.io/en/stable/
+
+This page is retained so that it can still be linked to.
+
 # Using the Chatroom Spreadsheet
 
 Included with the program is a spreadsheet called `Script Generator.xlsx`. This sheet can make writing dialogue easier. The first tab in the spreadsheet is called **Chatroom Instructions** and explains how the **CHATROOM TEMPLATE** tab is used. As much as possible, the spreadsheet will try to check off the correct boxes for you and notify you when you've made a mistake like typing a character's name wrong.

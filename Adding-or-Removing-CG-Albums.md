@@ -1,3 +1,9 @@
+# Notice
+
+**These pages are out of date!** The most recent version of the documentation can be found here: https://mysterious-messenger.readthedocs.io/en/stable/
+
+This page is retained so that it can still be linked to.
+
 # Adding or Removing CG Albums
 
 For the purposes of this tutorial, these examples will show how to add a character named Bob to the program.

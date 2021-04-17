@@ -1,3 +1,9 @@
+# Notice
+
+**These pages are out of date!** The most recent version of the documentation can be found here: https://mysterious-messenger.readthedocs.io/en/stable/
+
+This page is retained so that it can still be linked to.
+
 # Ending a Route
 
 When the player has reached the end of the route, there is a special call to show the player an ending screen and return them to the main menu.

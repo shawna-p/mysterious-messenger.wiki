@@ -1,3 +1,9 @@
+# Notice
+
+**These pages are out of date!** The most recent version of the documentation can be found here: https://mysterious-messenger.readthedocs.io/en/stable/
+
+This page is retained so that it can still be linked to.
+
 # Custom Emojis
 
 **Example files to look at: [emoji_definitions.rpy](https://github.com/shawna-p/mysterious-messenger/blob/master/game/emoji_definitions.rpy)**

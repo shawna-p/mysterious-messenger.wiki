@@ -1,3 +1,9 @@
+# Notice
+
+**These pages are out of date!** The most recent version of the documentation can be found here: https://mysterious-messenger.readthedocs.io/en/stable/
+
+This page is retained so that it can still be linked to.
+
 # Setting up Sequential Chatrooms
 
 A brief overview of the steps required (more detail below): |
@@ -208,7 +214,7 @@ You can see some additonal example definitions at the bottom of [route_setup.rpy
 
 ## Accessing your Route In-Game
 
-To play your route, you need to modify the route select screen. A custom screen is defined for this purpose. 
+To play your route, you need to modify the route select screen. A custom screen is defined for this purpose.
 
 In [screens_custom_route_select.rpy](https://github.com/shawna-p/mysterious-messenger/blob/master/game/screens_custom_route_select.rpy "screens_custom_route_select") modify `action Start()` so to `action Start("your_intro_label")` where `your_intro_label` is the name of the label where the introduction is. See [[Creating an Opening Chatroom]] for more on creating a route introduction.
 

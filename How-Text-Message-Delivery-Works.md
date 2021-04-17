@@ -1,3 +1,9 @@
+# Notice
+
+**These pages are out of date!** The most recent version of the documentation can be found here: https://mysterious-messenger.readthedocs.io/en/stable/
+
+This page is retained so that it can still be linked to.
+
 # How Text Message Delivery Works
 
 When you write text messages in the `after_` label that are to be sent to the player, those messages are added to a 'queue' which is delivered to the player in increments after they finish playing the associated chatroom/VN. So, if you composed text messages from characters A, B, and C, the player may receive Character A's message immediately upon returning to the 'home' screen, and then will receive Character B and C's messages either by waiting around on the home screen or performing other actions such as replying to other text messages or emails.
